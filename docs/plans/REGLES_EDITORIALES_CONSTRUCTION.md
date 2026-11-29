@@ -249,5 +249,6 @@ Demande du propriétaire (29/11/2026) : mettre du contenu payant, lisible par le
 autorisés du site. Déjà noté par le socle comme reporté (lot 6 des contenus éditoriaux) : texte
 protégé lu par une fonction qui vérifie le droit du lecteur, sans fuite par la recherche, les
 extraits, le maillage, le flux RSS ni les données structurées. La règle ED-042 (contenu gratuit ou
-réservé) en sera la règle écrite. Conception à faire avant tout code : qui est « autorisé » (voir la
-question posée au propriétaire).
+réservé) en sera la règle écrite. Réponse du propriétaire (29/11/2026) : **plusieurs cas** donnent le
+droit de lire (abonnement en cours, achat du contenu ou d'un pack, accès donné par un admin), et
+**les admins lisent toujours**, par définition. Conception à faire avant tout code.
