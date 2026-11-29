@@ -128,6 +128,10 @@ installation.
   finissent par le code de leur règle (« Règle ED-003. »).
   La 1.24.1 (correctif) : base et code, dans l'ordre que l'on veut. Une règle imposée par un texte
   ne se retire plus ; une règle de texte déjà retirée repasse en vigueur.
+  La 1.25.0 (brique) : la base d'abord. Le code 1.25.0 lit le niveau d'accès des articles à part :
+  sans la base, tout article reste public. Un article réservé ne garde en ligne que sa vitrine ; son
+  texte se lit par `texte_reserve()`. Une installation qui distingue ses membres déclare
+  `greffe_est_membre(uuid)`. Admin → Offres de lecture : offres et droits.
   Le `LISEZMOI.md` des blocs de chaque version donne l'ordre.
 - **Chaque base dit ce qu'elle embarque.** `socle_versions` liste les versions publiées du socle.
   `socle_installation` trace la vie de cette base (vide dans le socle). Le réglage « socle » de

@@ -157,3 +157,16 @@ revoir. Écran : poste `/editorial`, onglet Règles. Plan : `docs/plans/REGLES_E
   `regles_manquantes()` exigée vide par `tests/db/test_53_regles_editoriales.sql`.
 - `manques_contenu()` enveloppe `manques_contenu_sans_regle()` pour ajouter « Règle ED-xxx. » : une
   version qui change les manques modifie `manques_contenu_sans_regle()`, pas l'enveloppe.
+
+## Contenu réservé aux membres (socle 1.25.0)
+
+Un article est `public`, réservé aux `membres` ou inclus dans une `offre` de lecture. Plan :
+`docs/plans/CONTENU_RESERVE.md`.
+
+- Le texte d'un contenu réservé vit dans `contenus_reserves`, lu par `texte_reserve()` seulement :
+  aucune fonction de recherche, de flux ou de maillage ne doit le lire. Une version qui ajoute une
+  lecture du texte passe par `texte_reserve()` ou par la ligne publique, jamais par la table.
+- `peut_lire()` fait foi : admin toujours ; membre approuvé (`est_membre()`, accroche
+  `greffe_est_membre`) pour `membres` ; droit en cours pour une offre.
+- Un droit de lecture ne s'efface pas : il se termine (échéance, remboursement, retrait motivé,
+  compte supprimé). Garde-fou : `tests/db/test_55_contenu_reserve.sql`.

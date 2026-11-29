@@ -37,6 +37,12 @@ function buildAdminNav(): AdminNavItem[] {
       anyOf: ["faq", "pricing", "blog"],
     },
     {
+      to: "/admin/offres-lecture",
+      label: "Offres de lecture",
+      title: "Contenus réservés : offres, droits de lecture accordés et terminés",
+      module: "blog",
+    },
+    {
       to: "/editorial",
       label: "Éditorial",
       title: "Écrire, relire et publier les articles",

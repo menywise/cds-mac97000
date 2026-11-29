@@ -21,6 +21,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { seo } from "@/lib/seo";
+import { ORIGINES, libelleFinDroit } from "@/lib/acces-contenus";
 import { isFeatureOn } from "@/config/features";
 
 export const Route = createFileRoute("/_authenticated/profil")({
@@ -159,6 +160,7 @@ function ProfilPage() {
           </CardContent>
         </Card>
 
+        <MesDroitsCard />
         <DeleteAccountCard />
       </div>
     </PageShell>
@@ -390,6 +392,57 @@ function PublicProfileCard() {
             {saving ? "Enregistrement…" : "Enregistrer mon profil public"}
           </Button>
         </form>
+      </CardContent>
+    </Card>
+  );
+}
+
+type MonDroit = {
+  id: string;
+  offre_nom: string;
+  origine: string;
+  debut: string;
+  fin: string | null;
+  motif_fin: string | null;
+  en_cours: boolean;
+};
+
+/**
+ * Mes droits de lecture (socle 1.25.0) : contenus réservés que je peux lire, d'où vient le droit et
+ * quand il prend fin. Rien ne s'affiche tant que le compte n'a aucun droit.
+ */
+function MesDroitsCard() {
+  const [droits, setDroits] = useState<MonDroit[]>([]);
+  useEffect(() => {
+    void (supabase.rpc as unknown as (n: string) => Promise<{ data: unknown; error: unknown }>)(
+      "mes_droits",
+    ).then(({ data, error }) => {
+      if (!error && Array.isArray(data)) setDroits(data as MonDroit[]);
+    });
+  }, []);
+  if (droits.length === 0) return null;
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Mes droits de lecture</CardTitle>
+        <CardDescription>Les contenus réservés que ton compte peut lire.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ul className="divide-y divide-border rounded-md border border-border text-sm text-foreground">
+          {droits.map((d) => (
+            <li key={d.id} className="flex flex-wrap gap-2 p-3">
+              <span className="min-w-0 flex-1 font-medium">{d.offre_nom}</span>
+              <span>{ORIGINES[d.origine] ?? d.origine}</span>
+              <span>
+                {d.en_cours
+                  ? d.fin
+                    ? `jusqu'au ${d.fin.slice(0, 10)}`
+                    : "sans fin"
+                  : libelleFinDroit(d.motif_fin)}
+              </span>
+            </li>
+          ))}
+        </ul>
       </CardContent>
     </Card>
   );

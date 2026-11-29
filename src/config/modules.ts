@@ -232,6 +232,7 @@ const SOCLE_PROTECTED_PATHS: ReadonlyArray<{ prefix: string; anyOf: readonly Fea
   { prefix: "/admin/marketplace", anyOf: ["marketplace"] },
   { prefix: "/admin/mediatheque", anyOf: ["media"] },
   { prefix: "/admin/messages", anyOf: ["contact"] },
+  { prefix: "/admin/offres-lecture", anyOf: ["blog"] },
   { prefix: "/admin/moderation", anyOf: ["reviews", "blog", "forum"] },
   { prefix: "/admin/pages", anyOf: ["pages"] },
   { prefix: "/admin/paiements", anyOf: ["payments"] },
