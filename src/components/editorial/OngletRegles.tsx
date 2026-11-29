@@ -351,7 +351,7 @@ function FicheRegle({
                 Remettre en vigueur
               </Button>
             ) : null}
-            {regle.statut !== "retiree" && !controleDeBase(regle) ? (
+            {regle.statut !== "retiree" && regle.force !== "texte" && !controleDeBase(regle) ? (
               <Button
                 size="sm"
                 variant="outline"
