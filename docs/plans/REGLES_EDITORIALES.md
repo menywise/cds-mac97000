@@ -71,7 +71,7 @@ façon dont l'application la fait respecter, et ses versions. Trois exigences du
   `tests/db/test_53_regles_editoriales.sql`, ligne dans `docs/MISE_A_NIVEAU.md`, `SOCLE_VERSION`.
 - SQL pour l'éditeur de Lovable (ni antislash, ni point d'interrogation, aucune ligne vide dans une
   instruction), rejouable.
-- Registre de l'application : table et fonctions inscrites par `registre_inscrire(...)`, témoin radar.
+- Registre de l'application : rien à inscrire (le registre y inscrit modules, tâches, scripts, adresses, comptes ; une table n'y figure pas). Le radar tire ses témoins des migrations, sans action.
 - Droits : lecture par les rédacteurs et les admins (ils doivent connaître les règles) ; écriture,
   version et assouplissement par les admins seuls (les rédacteurs suivent les directives des admins,
   décision du propriétaire du 29/11/2026). Aucune lecture par un membre ni un visiteur.
@@ -90,7 +90,7 @@ façon dont l'application la fait respecter, et ses versions. Trois exigences du
   (référentiel professionnel reconnu, sans force de loi), `sans_source` (choix de conception) ;
 - `application` : `bloque` (la base refuse), `alerte` (l'écran signale), `rappel` (une date ou une
   liste à revoir), `aucune` (écrite, pas encore outillée) ;
-- `code_manque` : facultatif, le code renvoyé par `manques_contenu()` qui l'applique (`sources`,
+- `codes_manque` (liste, souvent un seul) : facultatif, les codes renvoyés par `manques_contenu()` qui l'applique (`sources`,
   `relecture`, `auteur`, `liens`, `pilier`, `titre`, `description`, `liens_interets`…) ;
 - `reglage` : facultatif, la clé de `editorial_reglages()` qui la règle (`exiger_sources`,
   `exiger_relecture`, `exiger_auteur`, `longueurs_seo`, `delai_relecture_mois`…) ;
@@ -124,7 +124,7 @@ déclencheur ; personne n'écrit dedans à la main.
 ### 6.3 Liens avec ce qui existe
 
 - **Manques avant publication** : chaque code de `manques_contenu()` doit avoir sa règle
-  (`code_manque`). Fonction `regles_manquantes()` : codes de manques sans règle, réglages éditoriaux
+  (`codes_manque`). Fonction `regles_manquantes()` : codes de manques sans règle, réglages éditoriaux
   sans règle ; exigée vide par le test (même mécanique que `registre_manquants()`).
 - **Messages** : les messages de manques gagnent leur code de règle en fin de phrase
   (« Source manquante (adresse https://). Règle ED-003. »). Le texte reste lisible sans le code.
@@ -157,11 +157,11 @@ Mots de l'écran : voir §12 (validés).
 
 Toutes de portée `socle`, sources générales seulement. **Une ligne à force mixte est coupée en
 deux règles** (choix de la session : une règle `texte` ne s'assouplit pas, une pratique si) :
-ED-005, ED-010, ED-032 et ED-035 deviennent chacune une règle `texte` (la part imposée : allégations,
+ED-005, ED-032 et ED-035 deviennent chacune une règle `texte` (la part imposée : allégations,
 accessibilité des organismes soumis, droit de réponse) et une règle `pratique` (le reste) ; le
-constructeur leur donne des codes à la suite. Pour ED-010, la part « ne pas se dire conforme à une
-norme annulée » relève de la loyauté de l'information (pratique) et le guide ISO 56006 reste
-`pratique` : il n'est pas certifiable. Date « à revoir » : 12 mois. Les sources
+constructeur leur donne des codes à la suite. ED-010 n'est pas coupée : le guide ISO 56006 n'est pas
+certifiable et « ne pas se dire conforme à une norme annulée » relève de la loyauté de
+l'information ; elle reste `pratique`. Date « à revoir » : 12 mois. Les sources
 issues d'extraits portent `lue_en_entier = faux`. Force et application initiales :
 
 | Code | Famille | Règle | Force | Application |
