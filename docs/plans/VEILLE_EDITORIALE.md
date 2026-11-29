@@ -1,7 +1,7 @@
 # Plan : veille éditoriale (thématiques, mots-clés, concurrents, sources, pistes)
 
-Statut : **proposition**, questions tranchées le 29/11/2026, à approuver par le propriétaire avant le plan de construction.
-Date : 29/11/2026. Version visée : socle **1.24.0** (un lot, ou deux si le relecteur le demande).
+Statut : **reporté** le 29/11/2026 : la version 1.24.0 est le registre des règles éditoriales (`REGLES_EDITORIALES.md`, §10). Ce plan sera refondu sur le modèle d'une application de veille existante.
+Date : 29/11/2026. Version visée : après 1.24.0, à refondre.
 
 ## 1. Intention
 
