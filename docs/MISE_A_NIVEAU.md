@@ -7,8 +7,8 @@ installation.
 ## Ce qu'il faut savoir avant
 
 - **La référence d'une version est une migration du dépôt du socle**, jamais le journal de
-  migrations de la plateforme. Version courante : **1.24.0**, migration
-  `20261127120000_v1_24_0_regles_editoriales`.
+  migrations de la plateforme. Version courante : **1.24.1**, migration
+  `20261128120000_v1_24_1_regles_texte_fermees`.
 - **Charte de style 2.0 (27/10/2026, code seul, aucune migration).** Fond de page `#eaeff5`, couleurs
   d'état en quatre usages, police du système (Inter retirée de `public/fonts/`), champs blancs. Une
   greffe qui pose `bg-warning` ou `bg-info` en fond pâle passe à `bg-warning-soft` ou
@@ -126,6 +126,8 @@ installation.
   Un réglage éditorial déjà désactivé fait passer sa règle à « Assouplie » au passage du bloc 3 ;
   ensuite, désactiver un réglage demande d'assouplir sa règle d'abord. Les messages de manques
   finissent par le code de leur règle (« Règle ED-003. »).
+  La 1.24.1 (correctif) : base et code, dans l'ordre que l'on veut. Une règle imposée par un texte
+  ne se retire plus ; une règle de texte déjà retirée repasse en vigueur.
   Le `LISEZMOI.md` des blocs de chaque version donne l'ordre.
 - **Chaque base dit ce qu'elle embarque.** `socle_versions` liste les versions publiées du socle.
   `socle_installation` trace la vie de cette base (vide dans le socle). Le réglage « socle » de
