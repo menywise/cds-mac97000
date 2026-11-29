@@ -1,6 +1,6 @@
 # Plan : veille éditoriale (thématiques, mots-clés, concurrents, sources, pistes)
 
-Statut : **proposition**, à valider par le propriétaire avant tout code.
+Statut : **proposition**, questions tranchées le 29/11/2026, à approuver par le propriétaire avant le plan de construction.
 Date : 29/11/2026. Version visée : socle **1.24.0** (un lot, ou deux si le relecteur le demande).
 
 ## 1. Intention
@@ -87,8 +87,10 @@ d'agent déclarée.
 - Registre : module, tables et fonctions inscrits par `public.registre_inscrire(...)` ; témoin pour
   le radar (une table nouvelle).
 - Noms français, comme `contenus_publics`.
-- Droits : voir §11, question A (admins seuls, ou rédacteurs aussi). Aucune lecture par un visiteur
-  ni un membre ; suppression par un admin seul.
+- Droits : **admins seuls** (décision du propriétaire, 29/11/2026), en lecture comme en écriture.
+  Les rédacteurs suivent les directives des admins ; ils ne prennent pas part aux décisions de
+  premier plan (thématiques, recherches, pistes retenues ou abandonnées). Aucune lecture par un
+  rédacteur, un membre ni un visiteur. Admin → Tables, déjà réservé aux admins, ne change pas.
 - Module facultatif `veille` dans `src/config/modules.ts`, **inactif par défaut**, qui exige le
   module `blog` (choix de la session : une installation sans blog n'en a pas l'usage). Tables
   créées partout, comme les autres modules ; module coupé, ses fonctions refusent.
@@ -204,15 +206,16 @@ thématique si elle existe, relie `contenu_id`. Une piste retenue ne repasse ni 
 `a_trier`.
 
 Compteurs `pistes_a_trier()` et `sources_a_revoir()` : affichés dans l'onglet Pilotage existant
-(« santé du contenu », socle 1.15.0), deux lignes de plus, pour qu'aucune liste ne grossisse en
+(« santé du contenu », socle 1.15.0), deux lignes de plus, visibles des seuls admins, pour qu'aucune liste ne grossisse en
 silence (anti-but du §3). C'est le seul ajout d'écran de cette version.
 
 ## 7. Changements au circuit éditorial (`contenus_publics`)
 
-1. **Statut d'abandon** pour un article (mot exact : §11, question B) : depuis `idee` ou
+1. **Statut d'abandon** pour un article, libellé « Abandonné » (« Abandonnée » pour une piste ;
+   valeurs `abandonne` et `abandonnee`, accord du mot comme `pret` et `publie`) : depuis `idee` ou
    `redaction`, vers `abandonne`, motif obligatoire (même mécanisme que le retour « à relire » :
-   `cds.motif_statut`). Mêmes droits que le passage `idee` ⇄ `redaction` : le rédacteur peut
-   abandonner et reprendre. Retour vers `idee` sans motif. Un article abandonné ne compte plus dans
+   `cds.motif_statut`). **Admin seul**, pour abandonner comme pour reprendre :
+   abandonner un sujet est une décision de premier plan. Retour vers `idee` sans motif. Un article abandonné ne compte plus dans
    la détection de cannibalisation (`requete_en_double`). Sa piste reste `retenue` : elle garde la
    trace de ce qui a été tenté. Un article abandonné n'apparaît ni dans les listes de travail du poste Éditorial
    (hors filtre), ni en ligne. `garde_statut_contenus`, `editorial-regles.ts` (`STATUTS`,
@@ -230,7 +233,7 @@ silence (anti-but du §3). C'est le seul ajout d'écran de cette version.
 - Import d'un export d'outil : une **table de dépôt** `imports_mots_cles` (vraie table, donc visible
   dans l'écran) : `recherche_id`, `thematique` (slug), `terme`, mesures. Un déclencheur à
   l'insertion retrouve la thématique, crée ou retrouve le terme, ajoute la mesure, puis marque la
-  ligne `traitee` ou `refusee` avec la raison. Le rédacteur crée la recherche, copie son
+  ligne `traitee` ou `refusee` avec la raison. L'admin crée la recherche, copie son
   identifiant, importe le fichier de l'outil après avoir renommé les colonnes.
 - Co-intervenant IA : **hors de cette version** (choix de la session). Le socle n'a pas encore de
   mécanisme pour déclarer ses propres actions d'agent (seule la greffe en déclare) ; le créer est un
@@ -241,7 +244,7 @@ silence (anti-but du §3). C'est le seul ajout d'écran de cette version.
 
 - `tests/db/test_53_veille_editoriale.sql` : mesure sans recherche refusée ; mesure vide refusée ;
   mot-clé en double (accents, casse) refusé ; écarté sans motif refusé ; visiteur et membre ne
-  lisent rien ; rédacteur écrit, ne supprime pas ; la piste passée à « retenue » crée une idée et refuse une
+  lisent rien ; rédacteur ne lit ni n'écrit ; rédacteur refusé pour abandonner un article ; la piste passée à « retenue » crée une idée et refuse une
   seconde fois ; abandon sans motif refusé ; abandon depuis `pret` ou `publie` refusé ;
   `sources_a_revoir` ordonne par retard ; registre sans manque.
 - Tests unitaires : statuts et passages de `editorial-regles.ts` (abandon), règles pures de
@@ -262,9 +265,12 @@ Décisions du propriétaire (29/11/2026) : la méthode d'ÉditoPulse est gardée
 de JSON, des tables SQL ; les concurrents se cherchent à partir des thématiques de chaque projet ;
 outils gratuits pour démarrer ; construction dans le socle (approche 1).
 
-Questions ouvertes :
+Réponses du propriétaire (29/11/2026) :
 
-- **A. Qui fait la veille dans cette version** : les admins seuls (Admin → Tables reste réservé aux
-  admins, rien à changer), ou aussi les rédacteurs (il faut alors ouvrir l'écran Tables à ce rôle,
-  brique du socle copiée dans les installations) ?
-- **B. Mot du statut de sortie** d'un article et d'une piste : « Abandonné(e) » ou « Archivé(e) » ?
+- **A. Veille faite par les admins seuls.** Les rédacteurs suivent les directives des admins et ne
+  prennent pas part aux décisions de premier plan. Conséquence tirée par la session : l'abandon d'un
+  article est aussi réservé aux admins.
+- **B. Statut de sortie : « Abandonnée »** (« Abandonné » pour un article). « Archivée » reste pour
+  ce qui a été en ligne.
+
+Questions ouvertes : aucune.
