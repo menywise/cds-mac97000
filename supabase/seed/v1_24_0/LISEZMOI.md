@@ -7,3 +7,4 @@ rejouables.
 | Bloc               | Effet                                                                 | Socle | Installation |
 | ------------------ | --------------------------------------------------------------------- | ----- | ------------ |
 | `1_registre.sql`   | Tables du registre des règles éditoriales, garde-fous, `changer_regle`. | oui   | oui          |
+| `2_regles.sql`     | 55 règles génériques du socle et leurs sources ; rejouable sans toucher aux choix locaux. | oui   | oui          |

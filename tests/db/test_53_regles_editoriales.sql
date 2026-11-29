@@ -6,6 +6,7 @@
 \set ON_ERROR_STOP 1
 \i tests/db/_helpers.sql
 BEGIN;
+SET client_min_messages = warning;
 -- a1 : admin · a2 : rédacteur · a3 : membre
 INSERT INTO auth.users (id, email) VALUES
   ('00000000-0000-0000-0000-0000000000a1', 'admin@test.fr'),
@@ -17,6 +18,29 @@ SELECT public.admin_set_editor('00000000-0000-0000-0000-0000000000a2', true);
 SELECT pg_temp.as_user('00000000-0000-0000-0000-0000000000a3', 'membre@test.fr');
 SELECT public.bootstrap_current_user('Membre');
 RESET ROLE;
+
+-- 2. Règles de départ du socle -----------------------------------------------------------------------
+DO $$ BEGIN
+  IF (SELECT count(*) FROM public.regles_editoriales) <> 55 THEN
+    RAISE EXCEPTION '55 règles de départ attendues, % trouvées', (SELECT count(*) FROM public.regles_editoriales); END IF;
+  IF EXISTS (SELECT 1 FROM public.regles_editoriales WHERE portee <> 'socle') THEN RAISE EXCEPTION 'règle de départ hors socle'; END IF;
+  IF EXISTS (SELECT 1 FROM public.regles_sans_source()) THEN
+    RAISE EXCEPTION 'règles sans source : %', (SELECT string_agg(code, ', ') FROM public.regles_sans_source()); END IF;
+  IF (SELECT count(*) FROM public.regles_editoriales WHERE force = 'texte'
+      AND code IN ('ED-005', 'ED-015', 'ED-017', 'ED-018', 'ED-021', 'ED-032', 'ED-055')) <> 7 THEN
+    RAISE EXCEPTION 'forces texte attendues'; END IF;
+  IF EXISTS (SELECT 1 FROM public.regles_editoriales WHERE a_revoir_le <> '2027-11-29') THEN RAISE EXCEPTION 'date à revoir'; END IF;
+  IF (SELECT count(*) FROM public.regles_editoriales_versions WHERE version = 1) <> 55 THEN RAISE EXCEPTION 'versions de création'; END IF;
+END $$;
+-- Rejeu : un choix local reste.
+SELECT pg_temp.as_user('00000000-0000-0000-0000-0000000000a1', 'admin@test.fr');
+SELECT public.changer_regle('ED-019', '{"statut": "assouplie", "assouplissement": "Site sans temps fort saisonnier."}', 'Choix de l''installation');
+RESET ROLE;
+\i supabase/seed/v1_24_0/2_regles.sql
+DO $$ BEGIN
+  IF (SELECT statut || version FROM public.regles_editoriales WHERE code = 'ED-019') <> 'assouplie2' THEN
+    RAISE EXCEPTION 'rejeu : le choix local doit rester'; END IF;
+END $$;
 
 -- 1. La règle se protège ----------------------------------------------------------------------------
 -- Opération serveur (comme une migration) : règles d'essai du socle et d'un projet.
