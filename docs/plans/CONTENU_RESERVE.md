@@ -1,6 +1,6 @@
 # Plan : contenu réservé aux membres (socle 1.25.0 et 1.25.1)
 
-Statut : **proposition**, découpe et direction validées par le propriétaire le 29/11/2026
+Statut : **approuvé** le 29/11/2026 ; découpe et direction validées par le propriétaire le 29/11/2026
 (« ça me va jusqu'à la 1.25.1 en incluant les fins de droit ») ; à approuver avant le plan de
 construction.
 
@@ -157,11 +157,10 @@ Un remboursement partiel ne coupe pas l'accès (hors champ : géré à la main p
   rachat refusé tant qu'un droit sans fin est en cours ; produit `acces` sans fichier accepté.
 - Recette à l'écran : page réservée vue en visiteur, en membre et en admin (`tests/e2e/plan.ts`).
 
-## 7. Points à trancher par le propriétaire
+## 7. Décisions du propriétaire (29/11/2026)
 
-1. Un membre approuvé lit-il tous les contenus « membres » sans droit particulier ? Proposition :
-   oui, c'est le sens de « réservé aux membres ».
-2. Mention de renonciation au droit de rétractation pour un accès numérique : texte à fournir ou à
-   valider.
-3. Mot de l'écran pour un contenu réservé : « Réservé aux membres » et « Inclus dans l'offre … » ;
-   à valider (vocabulaire commun).
+1. Un membre approuvé lit tous les contenus « Réservé aux membres » sans droit particulier.
+2. Renonciation au droit de rétractation : le texte proposé par la session est validé. C'est celui
+   que le socle affiche déjà pour un contenu numérique (`RetractionWaiver`, art. L221-28 13° du Code
+   de la consommation), avec pour sujet « cet accès en ligne ».
+3. Mots validés : « Réservé aux membres », « Inclus dans l'offre … ».
