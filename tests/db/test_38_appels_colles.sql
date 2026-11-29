@@ -16,7 +16,7 @@ INSERT INTO public.references_contenu (contenu_id, rang, titre) VALUES
 SELECT pg_temp.as_user('00000000-0000-0000-0000-0000000000a1', 'admin@test.fr');
 DO $$ BEGIN
   IF (SELECT message FROM public.manques_publication('00000000-0000-0000-0000-0000000000c1') WHERE code = 'references')
-     IS DISTINCT FROM 'Appels sans référence : [2].' THEN
+     IS DISTINCT FROM 'Appels sans référence : [2]. Règle ED-051.' THEN
     RAISE EXCEPTION 'appel [2] collé à [1] non vu : %', (SELECT string_agg(code || ' ' || message, ' | ') FROM public.manques_publication('00000000-0000-0000-0000-0000000000c1'));
   END IF;
 END $$;

@@ -42,6 +42,46 @@ DO $$ BEGIN
     RAISE EXCEPTION 'rejeu : le choix local doit rester'; END IF;
 END $$;
 
+-- 3. Liens avec les manques et les réglages ----------------------------------------------------------
+DO $$ BEGIN
+  IF EXISTS (SELECT 1 FROM public.regles_manquantes()) THEN
+    RAISE EXCEPTION 'manques ou réglages sans règle : %', (SELECT string_agg(nature || ':' || valeur, ', ') FROM public.regles_manquantes()); END IF;
+  IF public.regle_du_code('sources') <> 'ED-003' OR public.regle_du_code('titre') <> 'ED-044' THEN RAISE EXCEPTION 'regle_du_code'; END IF;
+  -- Réglage à faux par défaut : la règle part assouplie.
+  IF (SELECT statut FROM public.regles_editoriales WHERE code = 'ED-048') <> 'assouplie' THEN RAISE EXCEPTION 'ED-048 assouplie par défaut'; END IF;
+END $$;
+-- Un manque cite sa règle.
+INSERT INTO public.contenus_publics (id, slug, titre, description, chapo, corps, sources, auteur_fonction) VALUES
+  ('00000000-0000-0000-0000-0000000000c1', 'article-sans-source', 'Un article qui n''a pas de source',
+   'Un article d''essai pour vérifier que le manque de source cite le code de sa règle éditoriale.',
+   'Chapô', 'Texte.', '', 'Rédactrice');
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM public.manques_contenu((SELECT c FROM public.contenus_publics c WHERE id = '00000000-0000-0000-0000-0000000000c1'))
+                 WHERE code = 'sources' AND message LIKE '% Règle ED-003.') THEN
+    RAISE EXCEPTION 'le manque sources ne cite pas ED-003'; END IF;
+END $$;
+-- Un réglage ne se désactive qu'après l'assouplissement de sa règle.
+SELECT pg_temp.as_user('00000000-0000-0000-0000-0000000000a1', 'admin@test.fr');
+SELECT pg_temp.expect_error($$UPDATE public.site_settings SET value = value || '{"exiger_sources": false}' WHERE key = 'editorial'$$, 'réglage désactivé sans assouplir la règle');
+SELECT public.changer_regle('ED-003', '{"statut": "assouplie", "assouplissement": "Site de recettes sans sources externes."}', 'Choix de l''installation');
+UPDATE public.site_settings SET value = value || '{"exiger_sources": false}' WHERE key = 'editorial';
+RESET ROLE;
+-- Un code de manque sans règle est signalé (contre-épreuve).
+UPDATE public.regles_editoriales SET codes_manque = '{}' WHERE code = 'ED-045';
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM public.regles_manquantes() WHERE nature = 'code_manque' AND valeur = 'corps') THEN
+    RAISE EXCEPTION 'code corps sans règle non signalé'; END IF;
+END $$;
+UPDATE public.regles_editoriales SET codes_manque = '{corps}' WHERE code = 'ED-045';
+-- Installation dont un réglage était déjà à faux avant la 1.24.0 : la migration passe, la règle part assouplie.
+UPDATE public.site_settings SET value = value || '{"exiger_relecture": false}' WHERE key = 'editorial';
+SELECT public.aligner_regles_reglages();
+DO $$ BEGIN
+  IF (SELECT statut FROM public.regles_editoriales WHERE code = 'ED-043') <> 'assouplie' THEN RAISE EXCEPTION 'ED-043 assouplie par alignement'; END IF;
+  IF (SELECT motif FROM public.regles_editoriales_versions WHERE regle_code = 'ED-043' ORDER BY version DESC LIMIT 1)
+     <> 'Réglage antérieur à la version 1.24.0' THEN RAISE EXCEPTION 'motif de l''alignement'; END IF;
+END $$;
+
 -- 1. La règle se protège ----------------------------------------------------------------------------
 -- Opération serveur (comme une migration) : règles d'essai du socle et d'un projet.
 INSERT INTO public.regles_editoriales (code, famille, enonce, force, application, portee, a_revoir_le)

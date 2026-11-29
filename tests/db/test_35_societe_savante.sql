@@ -29,7 +29,7 @@ DO $$ BEGIN
   IF (SELECT array_agg(code ORDER BY code) FROM public.manques_publication('00000000-0000-0000-0000-0000000000b1'))
      <> ARRAY['evenement', 'liens_interets', 'references', 'relecture'] THEN
     RAISE EXCEPTION 'manques : %', (SELECT array_agg(code ORDER BY code) FROM public.manques_publication('00000000-0000-0000-0000-0000000000b1')); END IF;
-  IF (SELECT message FROM public.manques_publication('00000000-0000-0000-0000-0000000000b1') WHERE code = 'references') <> 'Appels sans référence : [1], [2].' THEN
+  IF (SELECT message FROM public.manques_publication('00000000-0000-0000-0000-0000000000b1') WHERE code = 'references') <> 'Appels sans référence : [1], [2]. Règle ED-051.' THEN
     RAISE EXCEPTION 'appels manquants'; END IF;
 END $$;
 INSERT INTO public.references_contenu (contenu_id, rang, auteurs, titre, revue, annee, doi, pmid) VALUES
