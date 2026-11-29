@@ -132,7 +132,7 @@ BEGIN
     END IF;
     IF r.portee = 'socle' AND cle IN ('enonce', 'force', 'application', 'famille') THEN
       RAISE EXCEPTION 'Règle du socle : l''assouplir ou la retirer, pas la réécrire. Ajouter une règle de projet au besoin.'
-        USING ERRCODE = '42501';
+        USING ERRCODE = '23514';
     END IF;
   END LOOP;
   PERFORM set_config('cds.regle_motif', left(btrim(_motif), 300), true);

@@ -55,7 +55,7 @@ BEGIN
     IF coalesce((avant ->> cle)::boolean, true) AND NOT coalesce((apres ->> cle)::boolean, true) THEN
       SELECT * INTO r FROM public.regles_editoriales WHERE reglage = cle AND statut <> 'retiree' ORDER BY code LIMIT 1;
       IF FOUND AND r.force = 'texte' THEN
-        RAISE EXCEPTION 'Règle % imposée par un texte : ce réglage reste actif.', r.code USING ERRCODE = '42501';
+        RAISE EXCEPTION 'Règle % imposée par un texte : ce réglage reste actif.', r.code USING ERRCODE = '23514';
       ELSIF FOUND AND r.statut <> 'assouplie' THEN
         RAISE EXCEPTION 'Assouplir d''abord la règle % (onglet Règles), avec son motif.', r.code USING ERRCODE = '23514';
       END IF;

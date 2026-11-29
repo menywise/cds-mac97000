@@ -146,7 +146,7 @@ BEGIN
     END IF;
     IF r.portee = 'socle' AND cle IN ('enonce', 'force', 'application', 'famille') THEN
       RAISE EXCEPTION 'Règle du socle : l''assouplir ou la retirer, pas la réécrire. Ajouter une règle de projet au besoin.'
-        USING ERRCODE = '42501';
+        USING ERRCODE = '23514';
     END IF;
   END LOOP;
   PERFORM set_config('cds.regle_motif', left(btrim(_motif), 300), true);
@@ -390,7 +390,7 @@ BEGIN
     IF coalesce((avant ->> cle)::boolean, true) AND NOT coalesce((apres ->> cle)::boolean, true) THEN
       SELECT * INTO r FROM public.regles_editoriales WHERE reglage = cle AND statut <> 'retiree' ORDER BY code LIMIT 1;
       IF FOUND AND r.force = 'texte' THEN
-        RAISE EXCEPTION 'Règle % imposée par un texte : ce réglage reste actif.', r.code USING ERRCODE = '42501';
+        RAISE EXCEPTION 'Règle % imposée par un texte : ce réglage reste actif.', r.code USING ERRCODE = '23514';
       ELSIF FOUND AND r.statut <> 'assouplie' THEN
         RAISE EXCEPTION 'Assouplir d''abord la règle % (onglet Règles), avec son motif.', r.code USING ERRCODE = '23514';
       END IF;
