@@ -26,6 +26,11 @@ export type ArticlePourDonnees = {
   genre?: string;
   relecteurs?: string[];
   references?: { titre: string; auteurs: string; lien: string }[];
+  /**
+   * Socle 1.25.0 : article réservé (membres ou offre). Il se déclare non gratuit, la zone réservée
+   * portant la classe « contenu-reserve » : le moteur sait que la page qu'il lit n'est pas entière.
+   */
+  reserve?: boolean;
 };
 
 export type SitePourDonnees = {
@@ -122,6 +127,14 @@ export function donneesStructureesArticle(a: ArticlePourDonnees, site: SitePourD
   ];
   if (citations.length) article["citation"] = citations;
   if (a.mots > 0) article["wordCount"] = a.mots;
+  if (a.reserve) {
+    article["isAccessibleForFree"] = false;
+    article["hasPart"] = {
+      "@type": "WebPageElement",
+      isAccessibleForFree: false,
+      cssSelector: ".contenu-reserve",
+    };
+  }
 
   const graphe: Record<string, unknown>[] = [page, article];
   // Questions-réponses : l'affichage enrichi chez les moteurs dépend de leurs propres règles ;

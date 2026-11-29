@@ -190,3 +190,24 @@ test("état d'un lien depuis la réponse", () => {
   assert.equal(etatDepuisReponse("https://a.fr", 404).erreur, "Page introuvable");
   assert.equal(etatDepuisReponse("https://a.fr", 403).ok, false);
 });
+
+test("données structurées : un article réservé se déclare non gratuit (socle 1.25.0)", () => {
+  const graphe = donneesStructureesArticle({ ...article, reserve: true }, site)["@graph"] as Record<
+    string,
+    unknown
+  >[];
+  const blog = graphe.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown>;
+  assert.equal(blog["isAccessibleForFree"], false);
+  assert.deepEqual(blog["hasPart"], {
+    "@type": "WebPageElement",
+    isAccessibleForFree: false,
+    cssSelector: ".contenu-reserve",
+  });
+  const libre = donneesStructureesArticle(article, site)["@graph"] as Record<string, unknown>[];
+  assert.equal(
+    (libre.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown>)[
+      "isAccessibleForFree"
+    ],
+    undefined,
+  );
+});

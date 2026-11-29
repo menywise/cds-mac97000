@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { toast } from "sonner";
 import { PageShell } from "@/components/cds/SiteHeader";
 import { OngletRegles, useCompteursRegles } from "@/components/editorial/OngletRegles";
+import { libelleAcces } from "@/lib/acces-contenus";
 import { ConfirmButton } from "@/components/cds/ConfirmButton";
 import { ImageField } from "@/components/cds/MediaPicker";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -25,7 +26,9 @@ import {
   enregistrerAppelAction,
   enregistrerReferences,
   effacerRechercheSansResultat,
+  enregistrerAcces,
   enregistrerContenu,
+  fetchOffres,
   enregistrerReglages,
   enregistrerEtiquette,
   enregistrerRubrique,
@@ -1101,6 +1104,7 @@ function Edition({
           <Input {...champ("requete_visee")} maxLength={120} />
         </div>
       </div>
+      {contenu.type === "article" ? <AccesArticle contenu={contenu} /> : null}
       {manques.length > 0 ? (
         <div className="rounded-md border border-warning-border bg-warning-soft p-3 text-sm text-warning-text">
           <p className="font-medium">Avant publication :</p>
@@ -2279,5 +2283,94 @@ function AppelsPanneau({
         </Button>
       </form>
     </section>
+  );
+}
+
+/**
+ * Niveau d'accès d'un article (socle 1.25.0) : public, réservé aux membres, ou inclus dans une
+ * offre. L'admin choisit ; le rédacteur voit le choix. La base range le texte réservé à part.
+ */
+function AccesArticle({ contenu }: { contenu: ContenuEditorial }) {
+  const { admin } = useContext(Contexte);
+  const [acces, setAcces] = useState(contenu.acces);
+  const [offre, setOffre] = useState(contenu.offre_id ?? "");
+  const [extrait, setExtrait] = useState(contenu.extrait_public);
+  const [offres, setOffres] = useState<{ id: string; nom: string }[]>([]);
+  useEffect(() => {
+    void fetchOffres().then((o) =>
+      setOffres(o.filter((x) => x.active || x.id === contenu.offre_id)),
+    );
+  }, [contenu.offre_id]);
+  const enregistrer = async () => {
+    if (acces === "offre" && !offre) {
+      toast.error("Choisir l'offre qui inclut cet article.");
+      return;
+    }
+    const erreur = await enregistrerAcces(contenu.id, acces, offre || null, extrait.trim());
+    if (erreur) {
+      toast.error(erreur);
+      return;
+    }
+    toast.success("Accès enregistré.");
+  };
+  const idA = `ed-acces-${contenu.id}`;
+  return (
+    <div className="space-y-3 rounded-md border border-border p-3">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-1.5">
+          <Label htmlFor={idA}>Accès</Label>
+          <select
+            id={idA}
+            disabled={!admin}
+            className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm text-foreground"
+            value={acces}
+            onChange={(e) => setAcces(e.target.value as ContenuEditorial["acces"])}
+          >
+            <option value="public">Public</option>
+            <option value="membres">{libelleAcces("membres", null)}</option>
+            <option value="offre">Inclus dans une offre</option>
+          </select>
+        </div>
+        {acces === "offre" ? (
+          <div className="space-y-1.5">
+            <Label htmlFor={`${idA}-offre`}>Offre</Label>
+            <select
+              id={`${idA}-offre`}
+              disabled={!admin}
+              className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm text-foreground"
+              value={offre}
+              onChange={(e) => setOffre(e.target.value)}
+            >
+              <option value="">Choisir une offre</option>
+              {offres.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.nom}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : null}
+      </div>
+      {acces !== "public" ? (
+        <div className="space-y-1.5">
+          <Label htmlFor={`${idA}-extrait`}>Extrait public (600 caractères au plus)</Label>
+          <Textarea
+            id={`${idA}-extrait`}
+            disabled={!admin}
+            maxLength={600}
+            value={extrait}
+            onChange={(e) => setExtrait(e.target.value)}
+          />
+          <p className="text-sm text-foreground">
+            Le texte de l'article est rangé à part : seuls les comptes qui y ont droit le lisent.
+          </p>
+        </div>
+      ) : null}
+      {admin ? (
+        <Button size="sm" variant="outline" onClick={() => void enregistrer()}>
+          Enregistrer l'accès
+        </Button>
+      ) : null}
+    </div>
   );
 }
