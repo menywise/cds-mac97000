@@ -72,5 +72,7 @@ export async function ajouterRegleProjet(
     .from("regles_editoriales")
     .insert({ ...r, application: "aucune", portee: "projet" });
   if (error?.code === "23505") return "Ce code de règle existe déjà.";
+  if (error?.code === "23514")
+    return "Règle refusée : vérifier le code, l'énoncé et la justification.";
   return messageErreur(error);
 }

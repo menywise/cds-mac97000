@@ -86,3 +86,19 @@ export function trierRegles(regles: Regle[], aujourdhui: string): Regle[] {
       a.code.localeCompare(b.code),
   );
 }
+
+/** Contrôle d'une règle de projet avant l'envoi : mêmes bornes que la base. Chaîne vide si tout va. */
+export function erreurRegleProjet(code: string, enonce: string, justification: string): string {
+  if (!/^ED-P-[0-9]{3}$/.test(code.trim())) return "Code de la forme ED-P-001.";
+  const n = enonce.trim().length;
+  if (n < 20 || n > 400) return "Énoncé : de 20 à 400 caractères.";
+  if (!justification.trim()) return "Justification obligatoire.";
+  return "";
+}
+
+/**
+ * Contrôle de base de l'application : la base bloque sans réglage pour le désactiver. Il reste
+ * actif ; la base refuse de l'assouplir ou de le retirer (sauf ED-023, le registre lui-même).
+ */
+export const controleDeBase = (r: Regle): boolean =>
+  r.application === "bloque" && r.reglage === null && r.code !== "ED-023";

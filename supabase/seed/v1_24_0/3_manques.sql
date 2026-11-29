@@ -1,26 +1,3 @@
-CREATE OR REPLACE FUNCTION public.regle_du_code(_code text)
-RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
-  SELECT r.code FROM public.regles_editoriales r
-  WHERE _code = ANY (r.codes_manque)
-  ORDER BY (r.statut = 'retiree'), r.code
-  LIMIT 1
-$$;
-REVOKE ALL ON FUNCTION public.regle_du_code(text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.regle_du_code(text) TO authenticated, service_role;
-CREATE OR REPLACE FUNCTION public.regles_manquantes()
-RETURNS TABLE (nature text, valeur text)
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
-  SELECT 'code_manque'::text, c FROM unnest(ARRAY['auteur', 'corps', 'description', 'evenement', 'liens',
-    'liens_interets', 'niveau_preuve', 'pilier', 'references', 'relecture', 'sources', 'termes', 'titre']) AS c
-  WHERE NOT EXISTS (SELECT 1 FROM public.regles_editoriales r WHERE c = ANY (r.codes_manque))
-  UNION ALL
-  SELECT 'reglage'::text, g FROM unnest(ARRAY['delai_relecture_mois', 'exiger_auteur', 'exiger_liens_interets',
-    'exiger_relecture', 'exiger_sources', 'longueurs_seo']) AS g
-  WHERE NOT EXISTS (SELECT 1 FROM public.regles_editoriales r WHERE r.reglage = g)
-  ORDER BY 1, 2
-$$;
-REVOKE ALL ON FUNCTION public.regles_manquantes() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.regles_manquantes() TO authenticated, service_role;
 DO $$
 BEGIN
   IF to_regprocedure('public.manques_contenu_sans_regle(public.contenus_publics)') IS NULL THEN
@@ -28,6 +5,35 @@ BEGIN
   END IF;
 END;
 $$;
+CREATE OR REPLACE FUNCTION public.regle_du_code(_code text)
+RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT r.code FROM public.regles_editoriales r
+  WHERE _code = ANY (r.codes_manque) AND r.statut <> 'retiree'
+  ORDER BY r.code
+  LIMIT 1
+$$;
+REVOKE ALL ON FUNCTION public.regle_du_code(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.regle_du_code(text) TO authenticated, service_role;
+CREATE OR REPLACE FUNCTION public.regles_manquantes()
+RETURNS TABLE (nature text, valeur text)
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  WITH codes AS (
+    SELECT DISTINCT m[1] AS c
+    FROM regexp_matches(pg_get_functiondef('public.manques_contenu_sans_regle(public.contenus_publics)'::regprocedure),
+                        $re$code := '([a-z_]+)'$re$, 'g') AS m
+  ), reglages AS (
+    SELECT unnest(public.reglages_regles()) AS g
+    UNION SELECT 'delai_relecture_mois'
+  )
+  SELECT 'code_manque'::text, c FROM codes
+  WHERE NOT EXISTS (SELECT 1 FROM public.regles_editoriales r WHERE c = ANY (r.codes_manque))
+  UNION ALL
+  SELECT 'reglage'::text, g FROM reglages
+  WHERE NOT EXISTS (SELECT 1 FROM public.regles_editoriales r WHERE r.reglage = g)
+  ORDER BY 1, 2
+$$;
+REVOKE ALL ON FUNCTION public.regles_manquantes() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.regles_manquantes() TO authenticated, service_role;
 CREATE OR REPLACE FUNCTION public.manques_contenu(_c public.contenus_publics)
 RETURNS TABLE (code text, message text)
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
@@ -49,9 +55,10 @@ BEGIN
   IF new.key <> 'editorial' OR serveur THEN
     RETURN new;
   END IF;
-  avant := public.editorial_defaults() || CASE WHEN tg_op = 'UPDATE' THEN coalesce(old.value, '{}'::jsonb) ELSE '{}'::jsonb END;
+  avant := public.editorial_defaults() || CASE WHEN tg_op = 'UPDATE' THEN coalesce(old.value, '{}'::jsonb)
+    ELSE coalesce((SELECT value FROM public.site_settings WHERE key = new.key), '{}'::jsonb) END;
   apres := public.editorial_defaults() || coalesce(new.value, '{}'::jsonb);
-  FOREACH cle IN ARRAY ARRAY['exiger_sources', 'exiger_relecture', 'exiger_auteur', 'exiger_liens_interets', 'longueurs_seo'] LOOP
+  FOREACH cle IN ARRAY public.reglages_regles() LOOP
     IF coalesce((avant ->> cle)::boolean, true) AND NOT coalesce((apres ->> cle)::boolean, true) THEN
       SELECT * INTO r FROM public.regles_editoriales WHERE reglage = cle AND statut <> 'retiree' ORDER BY code LIMIT 1;
       IF FOUND AND r.force = 'texte' THEN
@@ -78,7 +85,7 @@ DECLARE
   n integer := 0;
   k integer;
 BEGIN
-  FOREACH cle IN ARRAY ARRAY['exiger_sources', 'exiger_relecture', 'exiger_auteur', 'exiger_liens_interets', 'longueurs_seo'] LOOP
+  FOREACH cle IN ARRAY public.reglages_regles() LOOP
     IF NOT coalesce((v ->> cle)::boolean, true) THEN
       motif := CASE WHEN NOT coalesce((d ->> cle)::boolean, true) THEN 'Désactivée par défaut dans le socle'
                     ELSE 'Réglage antérieur à la version 1.24.0' END;

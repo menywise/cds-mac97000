@@ -82,6 +82,35 @@ DO $$ BEGIN
      <> 'Réglage antérieur à la version 1.24.0' THEN RAISE EXCEPTION 'motif de l''alignement'; END IF;
 END $$;
 
+-- 3 bis. Corrections de la relecture --------------------------------------------------------------
+-- (R1) Un vrai nouveau code de manque, ajouté plus tard sans règle, est signalé.
+CREATE OR REPLACE FUNCTION public.manques_contenu_sans_regle(_c public.contenus_publics)
+RETURNS TABLE (code text, message text) LANGUAGE plpgsql STABLE AS $f$
+BEGIN
+  code := 'image'; message := 'Image manquante.'; RETURN NEXT;
+END;
+$f$;
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM public.regles_manquantes() WHERE nature = 'code_manque' AND valeur = 'image') THEN
+    RAISE EXCEPTION 'nouveau code de manque sans règle non signalé'; END IF;
+END $$;
+-- (R2) Une règle ne repasse pas « En vigueur » tant que son réglage est désactivé ; un enregistrement
+-- des réglages qui ne touche pas à ce réglage passe (upsert).
+SELECT pg_temp.as_user('00000000-0000-0000-0000-0000000000a1', 'admin@test.fr');
+SELECT pg_temp.expect_error($$SELECT public.changer_regle('ED-003', '{"statut": "en_vigueur", "assouplissement": ""}', 'motif')$$, 'en vigueur avec réglage éteint');
+INSERT INTO public.site_settings (key, value)
+VALUES ('editorial', (SELECT value FROM public.site_settings WHERE key = 'editorial') || '{"avertissement": "Texte modifié."}')
+ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
+-- (R3) Un contrôle de base sans réglage ne s'assouplit ni ne se retire ; une règle retirée n'est plus citée.
+SELECT pg_temp.expect_error($$SELECT public.changer_regle('ED-046', '{"statut": "retiree"}', 'motif')$$, 'contrôle de base retiré');
+SELECT pg_temp.expect_error($$SELECT public.changer_regle('ED-046', '{"statut": "assouplie", "assouplissement": "x"}', 'motif')$$, 'contrôle de base assoupli');
+SELECT public.changer_regle('ED-019', '{"statut": "retiree"}', 'Essai');
+RESET ROLE;
+UPDATE public.regles_editoriales SET codes_manque = '{essai_retire}' WHERE code = 'ED-019';
+DO $$ BEGIN
+  IF public.regle_du_code('essai_retire') IS NOT NULL THEN RAISE EXCEPTION 'règle retirée encore citée'; END IF;
+END $$;
+
 -- 1. La règle se protège ----------------------------------------------------------------------------
 -- Opération serveur (comme une migration) : règles d'essai du socle et d'un projet.
 INSERT INTO public.regles_editoriales (code, famille, enonce, force, application, portee, a_revoir_le)

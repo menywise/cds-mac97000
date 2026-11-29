@@ -20,6 +20,8 @@ import {
 import {
   FAMILLES,
   aRevoir,
+  controleDeBase,
+  erreurRegleProjet,
   libelleApplication,
   libelleFamille,
   libelleForce,
@@ -313,7 +315,10 @@ function FicheRegle({
               </Button>
             </>
           ) : null}
-          {regle.force !== "texte" && regle.statut !== "retiree" ? (
+          {controleDeBase(regle) ? (
+            <p>Contrôle de base de l'application : il reste actif et ne s'assouplit pas.</p>
+          ) : null}
+          {regle.force !== "texte" && regle.statut !== "retiree" && !controleDeBase(regle) ? (
             <>
               <Label htmlFor={`assoupl-${regle.code}`}>
                 Assouplissement (ce que le site fait autrement)
@@ -326,7 +331,7 @@ function FicheRegle({
             </>
           ) : null}
           <div className="flex flex-wrap gap-2">
-            {regle.force !== "texte" && regle.statut === "en_vigueur" ? (
+            {regle.force !== "texte" && regle.statut === "en_vigueur" && !controleDeBase(regle) ? (
               <Button
                 size="sm"
                 variant="outline"
@@ -346,7 +351,7 @@ function FicheRegle({
                 Remettre en vigueur
               </Button>
             ) : null}
-            {regle.statut !== "retiree" ? (
+            {regle.statut !== "retiree" && !controleDeBase(regle) ? (
               <Button
                 size="sm"
                 variant="outline"
@@ -381,12 +386,17 @@ function NouvelleRegle({ recharger }: { recharger: () => Promise<void> }) {
   const [enonce, setEnonce] = useState("");
   const [justification, setJustification] = useState("");
   const ajouter = async () => {
+    const refus = erreurRegleProjet(code, enonce, justification);
+    if (refus) {
+      toast.error(refus);
+      return;
+    }
     const d = new Date();
     d.setFullYear(d.getFullYear() + 1);
     const erreur = await ajouterRegleProjet({
-      code,
+      code: code.trim(),
       famille,
-      enonce,
+      enonce: enonce.trim(),
       force: "sans_source",
       justification,
       a_revoir_le: d.toISOString().slice(0, 10),

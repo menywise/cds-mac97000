@@ -8,6 +8,8 @@ import {
   libelleApplication,
   libelleForce,
   libelleStatut,
+  controleDeBase,
+  erreurRegleProjet,
   trierRegles,
   type Regle,
 } from "../../src/lib/regles-editoriales-regles.ts";
@@ -50,4 +52,46 @@ test("tri : les règles à revoir d'abord, puis par code", () => {
     "2026-11-29",
   ).map((r) => r.code);
   assert.deepEqual(triees, ["ED-009", "ED-001", "ED-002"]);
+});
+
+test("règle de projet : code, énoncé et justification contrôlés avant l'envoi", () => {
+  assert.equal(
+    erreurRegleProjet("ED-001", "Une règle propre au site, assez longue.", "Choix du site."),
+    "Code de la forme ED-P-001.",
+  );
+  assert.equal(
+    erreurRegleProjet("ED-P-1", "Une règle propre au site, assez longue.", "x"),
+    "Code de la forme ED-P-001.",
+  );
+  assert.equal(
+    erreurRegleProjet("ED-P-001", "Trop court", "x"),
+    "Énoncé : de 20 à 400 caractères.",
+  );
+  assert.equal(
+    erreurRegleProjet("ED-P-001", "Une règle propre au site, assez longue.", " "),
+    "Justification obligatoire.",
+  );
+  assert.equal(
+    erreurRegleProjet("ED-P-001", "Une règle propre au site, assez longue.", "Choix du site."),
+    "",
+  );
+});
+
+test("contrôle de base : une règle bloquante sans réglage ne s'assouplit pas", () => {
+  assert.equal(
+    controleDeBase({ ...regle("ED-046", "2027-11-29"), application: "bloque", reglage: null }),
+    true,
+  );
+  assert.equal(
+    controleDeBase({
+      ...regle("ED-003", "2027-11-29"),
+      application: "bloque",
+      reglage: "exiger_sources",
+    }),
+    false,
+  );
+  assert.equal(
+    controleDeBase({ ...regle("ED-023", "2027-11-29"), application: "bloque", reglage: null }),
+    false,
+  );
 });

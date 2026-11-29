@@ -108,6 +108,13 @@ REVOKE ALL ON FUNCTION public.version_regle_editoriale() FROM PUBLIC, anon, auth
 DROP TRIGGER IF EXISTS regles_editoriales_version ON public.regles_editoriales;
 CREATE TRIGGER regles_editoriales_version AFTER INSERT OR UPDATE ON public.regles_editoriales
   FOR EACH ROW EXECUTE FUNCTION public.version_regle_editoriale();
+CREATE OR REPLACE FUNCTION public.reglages_regles()
+RETURNS text[] LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT coalesce(array_agg(k ORDER BY k), '{}') FROM jsonb_each(public.editorial_defaults()) AS e (k, v)
+  WHERE jsonb_typeof(e.v) = 'boolean' AND (e.k LIKE 'exiger%' OR e.k = 'longueurs_seo')
+$$;
+REVOKE ALL ON FUNCTION public.reglages_regles() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.reglages_regles() TO authenticated, service_role;
 CREATE OR REPLACE FUNCTION public.changer_regle(_code text, _champs jsonb, _motif text)
 RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE
@@ -135,6 +142,18 @@ BEGIN
         USING ERRCODE = '23514';
     END IF;
   END LOOP;
+  IF coalesce(_champs ->> 'statut', r.statut) <> r.statut THEN
+    IF _champs ->> 'statut' IN ('assouplie', 'retiree') AND r.application = 'bloque' AND r.reglage IS NULL
+       AND r.code <> 'ED-023' THEN
+      RAISE EXCEPTION 'Règle % : contrôle de base de l''application, il reste actif et ne s''assouplit pas.', r.code
+        USING ERRCODE = '23514';
+    END IF;
+    IF _champs ->> 'statut' = 'en_vigueur' AND r.reglage = ANY (public.reglages_regles())
+       AND NOT coalesce((public.editorial_reglages() ->> r.reglage)::boolean, true) THEN
+      RAISE EXCEPTION 'Réactiver d''abord le réglage % (onglet Réglages), puis remettre la règle % en vigueur.', r.reglage, r.code
+        USING ERRCODE = '23514';
+    END IF;
+  END IF;
   PERFORM set_config('cds.regle_motif', left(btrim(_motif), 300), true);
   UPDATE public.regles_editoriales SET
     enonce = coalesce(_champs ->> 'enonce', enonce),
