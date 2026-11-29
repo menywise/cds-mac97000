@@ -366,12 +366,17 @@ export type AccesArticle = {
  * l'article reste alors public. Le texte réservé n'est jamais lu ici : la page le demande à
  * texte_reserve(), avec la session du lecteur.
  */
-async function lireAcces(client: SupabaseClient, id: string): Promise<AccesArticle> {
-  const { data, error } = await client
+async function lireAcces(base: SupabaseClient, id: string): Promise<AccesArticle> {
+  const { data, error } = await base
     .from(ARTICLES)
     .select("acces, extrait_public, offre:offres_lecture(nom, slug)")
     .eq("id", id)
     .maybeSingle();
+  // Colonne ou table absente (base antérieure à la 1.25.0) : l'article reste public. Toute autre
+  // erreur est une panne et remonte, comme partout ailleurs (check).
+  if (error && !["42703", "42P01", "PGRST200", "PGRST204"].includes(error.code ?? "")) {
+    throw new Error(`Base indisponible (${ARTICLES})`);
+  }
   if (error || !data) return { acces: "public", extrait: "", offre: null };
   const d = data as unknown as {
     acces: string;
