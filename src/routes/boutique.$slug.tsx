@@ -125,7 +125,11 @@ function ProductPage() {
                 <Package className="size-3.5" aria-hidden="true" />
               )}
               {shopKindLabel(product.kind)}
-              {digital ? " · téléchargement dès le paiement" : " · expédié par la poste"}
+              {product.kind === "acces"
+                ? " · accès ouvert dès le paiement"
+                : digital
+                  ? " · téléchargement dès le paiement"
+                  : " · expédié par la poste"}
             </p>
             <h1 className="mt-2 text-3xl font-bold text-foreground">{product.title}</h1>
             {product.summary ? (

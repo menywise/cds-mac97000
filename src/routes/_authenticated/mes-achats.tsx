@@ -11,7 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
 import { downloadPurchase } from "@/lib/shop.functions";
-import { ORDER_STATUS, isDigital, isOrderPaid, orderStatusLabel, shopKindLabel } from "@/lib/shop";
+import { ORDER_STATUS, isFichier, isOrderPaid, orderStatusLabel, shopKindLabel } from "@/lib/shop";
 import { formatDate, formatPrice } from "@/lib/format";
 import { seo } from "@/lib/seo";
 
@@ -211,7 +211,16 @@ function MyPurchasesPage() {
                         <span className="text-xs text-muted-foreground">
                           {shopKindLabel(item.kind)}
                         </span>
-                        {isDigital(item.kind) && paid ? (
+                        {item.kind === "acces" && paid ? (
+                          <Link
+                            to="/profil"
+                            title="Voir vos droits de lecture dans votre profil"
+                            className="ml-auto text-xs text-foreground underline"
+                          >
+                            Accès ouvert : voir votre profil
+                          </Link>
+                        ) : null}
+                        {isFichier(item.kind) && paid ? (
                           <Button
                             size="sm"
                             variant="outline"

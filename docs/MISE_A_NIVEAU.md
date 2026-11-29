@@ -7,8 +7,8 @@ installation.
 ## Ce qu'il faut savoir avant
 
 - **La référence d'une version est une migration du dépôt du socle**, jamais le journal de
-  migrations de la plateforme. Version courante : **1.25.0**, migration
-  `20261129120000_v1_25_0_contenu_reserve`.
+  migrations de la plateforme. Version courante : **1.25.1**, migration
+  `20261130120000_v1_25_1_acces_achat`.
 - **Charte de style 2.0 (27/10/2026, code seul, aucune migration).** Fond de page `#eaeff5`, couleurs
   d'état en quatre usages, police du système (Inter retirée de `public/fonts/`), champs blancs. Une
   greffe qui pose `bg-warning` ou `bg-info` en fond pâle passe à `bg-warning-soft` ou
@@ -132,6 +132,9 @@ installation.
   sans la base, tout article reste public. Un article réservé ne garde en ligne que sa vitrine ; son
   texte se lit par `texte_reserve()`. Une installation qui distingue ses membres déclare
   `greffe_est_membre(uuid)`. Admin → Offres de lecture : offres et droits.
+  La 1.25.1 (brique) : la base d'abord. Le code 1.25.1 lit l'offre et la durée des produits. Un
+  produit « Accès en ligne » ouvre une offre de lecture à la commande payée ; le remboursement
+  termine le droit.
   Le `LISEZMOI.md` des blocs de chaque version donne l'ordre.
 - **Chaque base dit ce qu'elle embarque.** `socle_versions` liste les versions publiées du socle.
   `socle_installation` trace la vie de cette base (vide dans le socle). Le réglage « socle » de

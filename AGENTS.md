@@ -170,3 +170,6 @@ Un article est `public`, réservé aux `membres` ou inclus dans une `offre` de l
   `greffe_est_membre`) pour `membres` ; droit en cours pour une offre.
 - Un droit de lecture ne s'efface pas : il se termine (échéance, remboursement, retrait motivé,
   compte supprimé). Garde-fou : `tests/db/test_55_contenu_reserve.sql`.
+- Achat (1.25.1) : un produit `acces` ouvre une offre, pour `duree_jours` ou sans fin. La commande
+  payée crée le droit (origine `achat`, `commande_id`) ; remboursée, elle le termine. Garde-fou :
+  `tests/db/test_56_acces_achat.sql`.
