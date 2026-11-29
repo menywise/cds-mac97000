@@ -1,6 +1,6 @@
 # Plan : registre des règles éditoriales (socle 1.24.0)
 
-Statut : **proposition**, à approuver par le propriétaire avant le plan de construction.
+Statut : **proposition**, mots validés le 29/11/2026 ; plan à approuver avant le plan de construction.
 Date : 29/11/2026. Remplace, pour la version 1.24.0, le plan `VEILLE_EDITORIALE.md` (reporté, §10).
 
 ## 1. Intention
@@ -151,7 +151,7 @@ l'administration reste réservée aux admins). Rédacteurs et admins lisent ; le
 - admins : modifier (motif demandé), assouplir, retirer, ajouter une règle de projet ;
 - compteur dans l'onglet Pilotage : règles à revoir, règles `aucune` (écrites, non outillées).
 
-Mots de l'écran : voir §12, question au propriétaire.
+Mots de l'écran : voir §12 (validés).
 
 ## 7. Données de départ : les règles génériques du socle
 
@@ -264,8 +264,8 @@ Le plan `VEILLE_EDITORIALE.md` est **reporté et sera refondu** :
 - Rédaction finale des énoncés (charte de rédaction du socle) et des sources de chaque ligne du §7.
 - Découpage en deux lots si la revue le juge plus sûr : 1.24.0 registre et liens ; 1.24.1 écran.
 
-## 12. Question au propriétaire
+## 12. Décision du propriétaire
 
-**Mots des statuts d'une règle** : « En vigueur », « Assouplie », « Retirée », et « À revoir » pour
-une règle dont la date est passée. Ils deviennent des valeurs en base, copiées dans toutes les
-installations : à valider avant le code.
+Mots des statuts d'une règle **validés le 29/11/2026** : « En vigueur », « Assouplie », « Retirée »,
+et « À revoir » pour une règle dont la date est passée (calculé, pas un statut en base). Ils entrent
+au vocabulaire commun du socle.
