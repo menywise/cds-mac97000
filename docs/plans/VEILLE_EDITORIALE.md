@@ -30,17 +30,17 @@ les regroupements se voient. Ce plan ne le fixe pas.
 Un premier atelier éditorial a été construit hors du socle, sur base44. Bilan relevé dans son
 outil le 29/11/2026, en chiffres :
 
-| Constat | Mesure | Ce que le socle en retient |
-|---|---|---|
-| Idées produites sans tri humain | 160 idées, 158 restées « idée », 0 texte, 0 publication | Une **porte humaine** : une piste n'entre au circuit que retenue |
-| Aucun statut de sortie | les idées mortes restent ouvertes | Statut **abandonnée**, avec motif ; jamais d'effacement |
-| Chiffres SEO estimés par une IA | 372 mots-clés, volume et difficulté sans source | **Provenance obligatoire** : chaque mesure dit son outil et sa date |
-| Note de qualité jamais réglée | seuil 25, 0 rejet sur 372 | **Aucune note calculée** dans cette version |
-| Classement en texte libre | 75 articles sans catégorie, 7 libellés hors liste | Listes fermées par clé étrangère (déjà la règle des rubriques et étiquettes) |
-| Veille déclarée, jamais tenue | 15 sources, 0 date de passage | **Date « à revoir »** calculée, sources en retard en tête (modèle du registre) |
-| Concurrents sortis d'une IA | 4 noms, aucune trace de méthode | Un site concurrent naît **d'une recherche tracée** |
-| Rien de journalisé | moitié des questions du bilan sans réponse | Chaque relevé est une ligne de `recherches` |
-| Champs manquants dans les retours d'IA | valeurs par défaut posées en silence | Contraintes SQL : la base **refuse**, elle ne devine pas |
+| Constat                                | Mesure                                                  | Ce que le socle en retient                                                     |
+| -------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Idées produites sans tri humain        | 160 idées, 158 restées « idée », 0 texte, 0 publication | Une **porte humaine** : une piste n'entre au circuit que retenue               |
+| Aucun statut de sortie                 | les idées mortes restent ouvertes                       | Statut **abandonnée**, avec motif ; jamais d'effacement                        |
+| Chiffres SEO estimés par une IA        | 372 mots-clés, volume et difficulté sans source         | **Provenance obligatoire** : chaque mesure dit son outil et sa date            |
+| Note de qualité jamais réglée          | seuil 25, 0 rejet sur 372                               | **Aucune note calculée** dans cette version                                    |
+| Classement en texte libre              | 75 articles sans catégorie, 7 libellés hors liste       | Listes fermées par clé étrangère (déjà la règle des rubriques et étiquettes)   |
+| Veille déclarée, jamais tenue          | 15 sources, 0 date de passage                           | **Date « à revoir »** calculée, sources en retard en tête (modèle du registre) |
+| Concurrents sortis d'une IA            | 4 noms, aucune trace de méthode                         | Un site concurrent naît **d'une recherche tracée**                             |
+| Rien de journalisé                     | moitié des questions du bilan sans réponse              | Chaque relevé est une ligne de `recherches`                                    |
+| Champs manquants dans les retours d'IA | valeurs par défaut posées en silence                    | Contraintes SQL : la base **refuse**, elle ne devine pas                       |
 
 Ce qui est gardé de cet essai : aucune IA dans l'application ; la recherche se fait dehors, par
 l'humain ou un co-intervenant IA, et revient en base sous un format imposé. Ce qui change : pas de
@@ -100,11 +100,11 @@ d'agent déclarée.
 
 ## 5. Approches étudiées
 
-| # | Approche | Retenue |
-|---|---|---|
-| 1 | **Dans le socle**, version 1.24.0 : tables communes, statut d'abandon, porte humaine | **Oui** (choix du propriétaire, 29/11/2026) |
-| 2 | Greffe d'un clone d'abord, remontée au socle ensuite | Non : le statut d'abandon touche le circuit du socle, interdit à un clone ; travail fait deux fois |
-| 3 | Base de pilotage hors des sites, chaque site reçoit ses mots-clés retenus | Non : deux bases à synchroniser, lien mot-clé ↔ article cassé, un projet cédé partirait sans sa recherche |
+| #   | Approche                                                                             | Retenue                                                                                                   |
+| --- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| 1   | **Dans le socle**, version 1.24.0 : tables communes, statut d'abandon, porte humaine | **Oui** (choix du propriétaire, 29/11/2026)                                                               |
+| 2   | Greffe d'un clone d'abord, remontée au socle ensuite                                 | Non : le statut d'abandon touche le circuit du socle, interdit à un clone ; travail fait deux fois        |
+| 3   | Base de pilotage hors des sites, chaque site reçoit ses mots-clés retenus            | Non : deux bases à synchroniser, lien mot-clé ↔ article cassé, un projet cédé partirait sans sa recherche |
 
 Source des chiffres (choix du propriétaire, 29/11/2026) : **outils gratuits** pour démarrer.
 Un service payant pourra s'ajouter : c'est une valeur d'`outil`, pas un changement de modèle.

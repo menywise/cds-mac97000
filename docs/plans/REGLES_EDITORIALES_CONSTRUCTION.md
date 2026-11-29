@@ -12,6 +12,17 @@ son application et ses versions ; chaque manque avant publication cite le code d
 du poste `/editorial`. Les contrôles existants ne lisent pas le registre : ils gagnent le code de
 règle dans leur message.
 
+**Fait le 29/11/2026.** Écarts assumés par rapport au texte ci-dessous :
+
+- règle de texte ou de pratique sans source : signalée par `regles_sans_source()` (test et bloc de
+  contrôle), pas refusée par un déclencheur différé, un bloc de l'éditeur n'étant pas garanti dans une
+  seule transaction ;
+- `manques_contenu()` enveloppe l'ancienne fonction, renommée `manques_contenu_sans_regle()` ;
+- règles pures dans `src/lib/regles-editoriales-regles.ts`, accès base dans `src/lib/regles-editoriales.ts`,
+  écran dans `src/components/editorial/OngletRegles.tsx` ;
+- une règle de projet ajoutée par l'écran part « sans source », avec sa justification ;
+- version montée dès la tâche 3 (la suite unitaire refuse un dossier de blocs sans version).
+
 **Pile :** PostgreSQL (Supabase, éditeur SQL de Lovable), TanStack Start, React, TypeScript,
 `node --test` pour les tests unitaires, `tests/db/run.sh` pour la base.
 
@@ -54,21 +65,23 @@ de départ : `docs/plans/annexes/regles-editoriales-sources.md`.
 ### Tâche 1 : les trois tables et leurs garde-fous
 
 **Fichiers :**
+
 - Créer : `supabase/migrations/20261127120000_v1_24_0_regles_editoriales.sql` (section 1)
 - Créer : `supabase/seed/v1_24_0/1_registre.sql`
 - Créer : `tests/db/test_53_regles_editoriales.sql` (section 1)
 
 **Interfaces :**
+
 - Produit : tables `public.regles_editoriales (code text PK, famille, enonce, force, application,
-  codes_manque text[] DEFAULT '{}', reglage text, portee, version int DEFAULT 1, a_revoir_le date,
-  statut DEFAULT 'en_vigueur', assouplissement text DEFAULT '', justification text DEFAULT '',
-  created_at, updated_at, updated_by uuid DEFAULT auth.uid())` ;
+codes_manque text[] DEFAULT '{}', reglage text, portee, version int DEFAULT 1, a_revoir_le date,
+statut DEFAULT 'en_vigueur', assouplissement text DEFAULT '', justification text DEFAULT '',
+created_at, updated_at, updated_by uuid DEFAULT auth.uid())` ;
   `public.regles_editoriales_sources (id uuid PK, regle_code FK ON DELETE CASCADE, intitule,
-  adresse, nature, edition, consultee_le date NOT NULL, lue_en_entier boolean NOT NULL)` ;
+adresse, nature, edition, consultee_le date NOT NULL, lue_en_entier boolean NOT NULL)` ;
   `public.regles_editoriales_versions (id, regle_code, version, copie jsonb, motif text NOT NULL,
-  par uuid, created_at)` ; fonction `public.changer_regle(_code text, _champs jsonb, _motif text)
-  RETURNS integer` (nouvelle version) ; `public.regle_libelle_statut(_statut text, _a_revoir_le date)
-  RETURNS text`.
+par uuid, created_at)` ; fonction `public.changer_regle(_code text, _champs jsonb, _motif text)
+RETURNS integer` (nouvelle version) ; `public.regle_libelle_statut(_statut text, _a_revoir_le date)
+RETURNS text`.
 - Familles : `sources`, `transparence`, `redaction`, `publication`, `cycle_de_vie`, `veille`,
   `calendrier`, `referencement`, `mesure`, `gouvernance`. Natures : `loi`, `reglement`, `norme`,
   `referentiel_public`, `ouvrage`, `etude`, `documentation_editeur`.
@@ -87,26 +100,28 @@ de départ : `docs/plans/annexes/regles-editoriales-sources.md`.
   - `regle_libelle_statut('en_vigueur', current_date - 1)` = « À revoir » ;
     `regle_libelle_statut('assouplie', current_date + 30)` = « Assouplie ».
 - [ ] **Étape 2 : lancer et voir l'échec** — `PGHOST=/var/tmp PGPORT=54329 PGUSER=postgres
-  tests/db/run.sh` → `ÉCHEC tests/db/test_53_regles_editoriales.sql`.
+tests/db/run.sh` → `ÉCHEC tests/db/test_53_regles_editoriales.sql`.
 - [ ] **Étape 3 : écrire la section 1** de la migration et `1_registre.sql` : tables, contraintes
-  `CHECK`, sécurité par ligne (lecture `can_write_content`, écriture `has_role(…, 'admin')`),
-  déclencheur `BEFORE UPDATE` qui refuse une écriture directe de `enonce`, `force`, `application`,
-  `statut`, `assouplissement` hors `changer_regle()` (réglage de session `cds.regle_motif` posé par la
-  fonction, même mécanique que `cds.motif_statut`), déclencheur `AFTER INSERT OR UPDATE` qui écrit la
-  version. Contrainte différée : règle `texte` ou `pratique` sans source refusée à la fin de la
-  transaction (`CONSTRAINT TRIGGER … DEFERRABLE INITIALLY DEFERRED`).
+      `CHECK`, sécurité par ligne (lecture `can_write_content`, écriture `has_role(…, 'admin')`),
+      déclencheur `BEFORE UPDATE` qui refuse une écriture directe de `enonce`, `force`, `application`,
+      `statut`, `assouplissement` hors `changer_regle()` (réglage de session `cds.regle_motif` posé par la
+      fonction, même mécanique que `cds.motif_statut`), déclencheur `AFTER INSERT OR UPDATE` qui écrit la
+      version. Contrainte différée : règle `texte` ou `pratique` sans source refusée à la fin de la
+      transaction (`CONSTRAINT TRIGGER … DEFERRABLE INITIALLY DEFERRED`).
 - [ ] **Étape 4 : relancer** → `OK tests/db/test_53_regles_editoriales.sql`, et `blocs_egalite.sh`
-  sans écart.
+      sans écart.
 - [ ] **Étape 5 : commit** — `git commit -m "Socle 1.24.0 : tables du registre des règles éditoriales"`
 
 ### Tâche 2 : les règles de départ
 
 **Fichiers :**
+
 - Modifier : migration (section 2)
 - Créer : `supabase/seed/v1_24_0/2_regles.sql`
 - Modifier : `test_53` (section 2)
 
 **Interfaces :**
+
 - Consomme : tables de la tâche 1.
 - Produit : 55 règles `portee = 'socle'`, `a_revoir_le = '2027-11-29'`, chacune avec ses sources :
   - ED-001 à ED-042 : tableau du §7 de la conception, forces et applications telles quelles ;
@@ -135,14 +150,15 @@ de départ : `docs/plans/annexes/regles-editoriales-sources.md`.
     et sa version ne bouge pas.
 - [ ] **Étape 2 : lancer et voir l'échec.**
 - [ ] **Étape 3 : écrire `2_regles.sql`** : `INSERT … ON CONFLICT (code) DO NOTHING` pour les
-  règles, puis les sources (`ON CONFLICT` sur `(regle_code, intitule)`, contrainte unique à ajouter
-  en tâche 1 si absente). Énoncés selon la charte de rédaction du socle (20 mots par phrase au plus).
+      règles, puis les sources (`ON CONFLICT` sur `(regle_code, intitule)`, contrainte unique à ajouter
+      en tâche 1 si absente). Énoncés selon la charte de rédaction du socle (20 mots par phrase au plus).
 - [ ] **Étape 4 : relancer** → `OK`.
 - [ ] **Étape 5 : commit** — `"Socle 1.24.0 : 55 règles éditoriales de départ, avec leurs sources"`
 
 ### Tâche 3 : liens avec les manques et les réglages
 
 **Fichiers :**
+
 - Modifier : migration (section 3)
 - Créer : `supabase/seed/v1_24_0/3_manques.sql`
 - Modifier : `src/lib/editorial-regles.ts` (messages de `manquesSaisie`)
@@ -150,6 +166,7 @@ de départ : `docs/plans/annexes/regles-editoriales-sources.md`.
 - Modifier : `test_53` (section 3)
 
 **Interfaces :**
+
 - Consomme : règles de la tâche 2.
 - Produit : `public.regles_manquantes() RETURNS TABLE (nature text, valeur text)` (natures
   `code_manque`, `reglage`) ; `public.regle_du_code(_code text) RETURNS text` (premier code de règle
@@ -175,13 +192,14 @@ de départ : `docs/plans/annexes/regles-editoriales-sources.md`.
   - unitaire : `manquesSaisie({ …sans source })` rend un message qui finit par « Règle ED-003. ».
 - [ ] **Étape 2 : lancer** les deux suites et voir l'échec (`node --test tests/unit/*.test.ts`).
 - [ ] **Étape 3 : écrire la section 3 et `3_manques.sql`**, puis aligner les messages de
-  `manquesSaisie` (mêmes chaînes que la base).
+      `manquesSaisie` (mêmes chaînes que la base).
 - [ ] **Étape 4 : relancer** → tout vert, `npm run verifier` vert.
 - [ ] **Étape 5 : commit** — `"Socle 1.24.0 : manques et réglages reliés au registre"`
 
 ### Tâche 4 : l'onglet « Règles » du poste éditorial
 
 **Fichiers :**
+
 - Créer : `src/lib/regles-editoriales.ts` (lecture, `changerRegle`, libellés ; sans dépendance pour
   les règles pures)
 - Créer : `src/components/editorial/OngletRegles.tsx`
@@ -190,33 +208,35 @@ de départ : `docs/plans/annexes/regles-editoriales-sources.md`.
 - Créer : `tests/unit/regles-editoriales.test.ts`
 
 **Interfaces :**
+
 - Consomme : tables et `changer_regle` (tâche 1), `regle_libelle_statut`.
 - Produit : `type Regle = { code; famille; enonce; force; application; statut; a_revoir_le;
-  assouplissement; justification; portee; version; sources: Source[] }` ;
+assouplissement; justification; portee; version; sources: Source[] }` ;
   `fetchRegles(): Promise<Regle[]>` ; `changerRegle(code: string, champs: Partial<Regle>, motif:
-  string): Promise<string>` (message d'erreur ou vide) ; `libelleForce(f)`, `libelleApplication(a)`,
+string): Promise<string>` (message d'erreur ou vide) ; `libelleForce(f)`, `libelleApplication(a)`,
   `libelleStatut(s, aRevoirLe, aujourdhui)` purs ; `trierRegles(r: Regle[], aujourdhui: string)` (à
   revoir en tête, puis code).
 - Libellés : forces « Imposée par un texte », « Pratique », « Sans source » ; applications
   « La base bloque », « L'écran alerte », « Rappel », « Pas encore outillée ».
 
 - [ ] **Étape 1 : test unitaire qui échoue** : `libelleStatut('en_vigueur', '2026-01-01',
-  '2026-11-29')` = « À revoir » ; `trierRegles` met une règle à revoir avant `ED-001` ;
-  `libelleForce('texte')` = « Imposée par un texte ».
+'2026-11-29')` = « À revoir » ; `trierRegles` met une règle à revoir avant `ED-001` ;
+      `libelleForce('texte')` = « Imposée par un texte ».
 - [ ] **Étape 2 : lancer et voir l'échec.**
 - [ ] **Étape 3 : écrire `src/lib/regles-editoriales.ts`**, puis l'onglet : liste filtrable (famille,
-  force, application), fiche dépliable (énoncé, pastille de force, sources avec date et « extrait
-  seulement » si `lue_en_entier` est faux, versions, assouplissement) ; actions des admins seuls
-  (modifier, assouplir, retirer, ajouter une règle de projet `ED-P-xxx`), chacune avec motif ;
-  rédacteur : lecture seule, aucun bouton. Pilotage : « Règles à revoir » et « Règles pas encore
-  outillées », avec lien vers l'onglet.
+      force, application), fiche dépliable (énoncé, pastille de force, sources avec date et « extrait
+      seulement » si `lue_en_entier` est faux, versions, assouplissement) ; actions des admins seuls
+      (modifier, assouplir, retirer, ajouter une règle de projet `ED-P-xxx`), chacune avec motif ;
+      rédacteur : lecture seule, aucun bouton. Pilotage : « Règles à revoir » et « Règles pas encore
+      outillées », avec lien vers l'onglet.
 - [ ] **Étape 4 : relancer** `node --test tests/unit/*.test.ts`, `npm run verifier` (couleurs,
-  contrastes, cliquet de la charte, lint, types) → vert.
+      contrastes, cliquet de la charte, lint, types) → vert.
 - [ ] **Étape 5 : commit** — `"Socle 1.24.0 : onglet Règles du poste éditorial"`
 
 ### Tâche 5 : version, mise à niveau, recette
 
 **Fichiers :**
+
 - Créer : `supabase/seed/v1_24_0/4_version.sql`, `5_inscription.sql`, `6_controle.sql`, `LISEZMOI.md`
 - Modifier : `src/config/socle.ts` (`SOCLE_VERSION = "1.24.0"`), `docs/MISE_A_NIVEAU.md` (version
   courante et ligne 1.24.0), `docs/plans/REGLES_EDITORIALES.md` (statut « fait », écarts assumés),
@@ -224,22 +244,23 @@ de départ : `docs/plans/annexes/regles-editoriales-sources.md`.
 - Modifier : `test_53` (section version)
 
 **Interfaces :**
+
 - Consomme : tout ce qui précède.
 - Produit : `socle_versions ('1.24.0', 'brique', '2026-11-29', …,
-  '20261127120000_v1_24_0_regles_editoriales')`, réglage `socle` à 1.24.0 (même garde de version que
+'20261127120000_v1_24_0_regles_editoriales')`, réglage `socle` à 1.24.0 (même garde de version que
   `v1_23_0/2_version.sql`).
 
 - [ ] **Étape 1 : test qui échoue** : version 1.24.0 publiée ; `tests/unit/socle-version.test.ts`
-  échoue tant que `SOCLE_VERSION` n'est pas monté.
+      échoue tant que `SOCLE_VERSION` n'est pas monté.
 - [ ] **Étape 2 : écrire les blocs 4 à 6** (contrôle : version, nombre de règles, règles sans source
-  à 0, `regles_manquantes` à 0, fonction `changer_regle` présente) et le `LISEZMOI.md` : ordre « la
-  base d'abord » ; un code 1.24.0 sur une base 1.23 affiche l'onglet Règles vide avec le message
-  « Registre absent : passer les blocs 1.24.0. », sans erreur.
+      à 0, `regles_manquantes` à 0, fonction `changer_regle` présente) et le `LISEZMOI.md` : ordre « la
+      base d'abord » ; un code 1.24.0 sur une base 1.23 affiche l'onglet Règles vide avec le message
+      « Registre absent : passer les blocs 1.24.0. », sans erreur.
 - [ ] **Étape 3 : relancer** `tests/db/run.sh` (dont `blocs_egalite.sh`), `npm run verifier`,
-  `npm run build` → vert.
+      `npm run build` → vert.
 - [ ] **Étape 4 : commit, push, demande de fusion en brouillon** —
-  `"Socle 1.24.0 : registre des règles éditoriales"` ; la description reprend la ligne de
-  `docs/MISE_A_NIVEAU.md`.
+      `"Socle 1.24.0 : registre des règles éditoriales"` ; la description reprend la ligne de
+      `docs/MISE_A_NIVEAU.md`.
 
 ---
 

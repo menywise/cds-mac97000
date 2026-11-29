@@ -160,4 +160,10 @@ DO $$ BEGIN
 END $$;
 DELETE FROM public.regles_editoriales WHERE code IN ('ED-901', 'ED-902', 'ED-P-001');
 
+-- 4. Version ------------------------------------------------------------------------------------------
+DO $$ BEGIN
+  IF (SELECT count(*) FROM public.socle_versions WHERE version = '1.24.0' AND niveau = 'brique') <> 1 THEN RAISE EXCEPTION 'version 1.24.0 publiée'; END IF;
+  IF (SELECT value ->> 'version' FROM public.site_settings WHERE key = 'socle') <> '1.24.0' THEN RAISE EXCEPTION 'réglage socle 1.24.0'; END IF;
+END $$;
+
 ROLLBACK;

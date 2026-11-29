@@ -121,6 +121,11 @@ installation.
   La 1.23.1 (correctif) : après la 1.23.0, base et code. Un visiteur ne lit plus la table
   `redirections` ; `redirection_pour()` lui suffit. Un code 1.22.0 ou plus ancien, qui lisait la
   table, ne suit plus les articles renommés sur une base 1.23.1.
+  La 1.24.0 (brique) : la base d'abord. Le code 1.24.0 lit le registre des règles éditoriales
+  (onglet Règles du poste éditorial) ; sans la base 1.24.0, l'onglet affiche « Registre absent ».
+  Un réglage éditorial déjà désactivé fait passer sa règle à « Assouplie » au passage du bloc 3 ;
+  ensuite, désactiver un réglage demande d'assouplir sa règle d'abord. Les messages de manques
+  finissent par le code de leur règle (« Règle ED-003. »).
   Le `LISEZMOI.md` des blocs de chaque version donne l'ordre.
 - **Chaque base dit ce qu'elle embarque.** `socle_versions` liste les versions publiées du socle.
   `socle_installation` trace la vie de cette base (vide dans le socle). Le réglage « socle » de

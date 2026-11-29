@@ -30,14 +30,14 @@ La santé est le seul domaine où le droit touche le fond d'un texte. Le règlem
 
 Google ne fixe aucune règle de citation. Sa page « Créer des contenus utiles, fiables et people-first » invite chaque site à s'évaluer lui-même. « People-first » veut dire écrit d'abord pour les gens, pas pour le classement. La page demande si un contenu qui reprend d'autres sources se contente de les recopier ou apporte quelque chose ([Google Search Central](https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=fr)). Les consignes que Google donne à ses évaluateurs humains reposent sur quatre critères : expérience, expertise, autorité et confiance (en anglais E-E-A-T). Elles sont plus strictes pour les sujets qui touchent la santé, l'argent ou la sécurité des gens (en anglais YMYL, « your money or your life »). Leur dernière version repérée date du 11 septembre 2025 ([Search Engine Land](https://searchengineland.com/google-updates-search-quality-raters-guidelines-adding-ai-overview-examples-ymyl-definitions-461908)). Ces consignes guident des évaluateurs humains : elles ne sont pas une règle de classement directe.
 
-| Point | Prescrit | Pratique | Sans source |
-|---|---|---|---|
-| Origine connue, vérification, fait séparé du commentaire | Non (chartes sans force juridique) | Munich, SNJ, FIJ, CDJM | — |
-| Grille d'évaluation (CRAAP, SIFT) | Non | Bibliothèques universitaires | Combiner SIFT à la collecte et CRAAP pour la fiche |
-| Double note source / information (A-F, 1-6) | Non | Code de l'Amirauté, OTAN | Note F par défaut, rythme de revue |
-| Format d'une référence | ISO 690:2021, volontaire | Guides de bibliothèque | Modèle de données en base |
-| Allégation de santé sur un aliment | Règlement 1924/2006 et registre de l'Union | DGCCRF, HAS | Portée exacte pour un blog sans produit |
-| Signaux de confiance visibles | Non | Google (people-first, E-E-A-T), OMS et NAM | Liste des champs affichés |
+| Point                                                    | Prescrit                                   | Pratique                                   | Sans source                                        |
+| -------------------------------------------------------- | ------------------------------------------ | ------------------------------------------ | -------------------------------------------------- |
+| Origine connue, vérification, fait séparé du commentaire | Non (chartes sans force juridique)         | Munich, SNJ, FIJ, CDJM                     | —                                                  |
+| Grille d'évaluation (CRAAP, SIFT)                        | Non                                        | Bibliothèques universitaires               | Combiner SIFT à la collecte et CRAAP pour la fiche |
+| Double note source / information (A-F, 1-6)              | Non                                        | Code de l'Amirauté, OTAN                   | Note F par défaut, rythme de revue                 |
+| Format d'une référence                                   | ISO 690:2021, volontaire                   | Guides de bibliothèque                     | Modèle de données en base                          |
+| Allégation de santé sur un aliment                       | Règlement 1924/2006 et registre de l'Union | DGCCRF, HAS                                | Portée exacte pour un blog sans produit            |
+| Signaux de confiance visibles                            | Non                                        | Google (people-first, E-E-A-T), OMS et NAM | Liste des champs affichés                          |
 
 ## Veiller et choisir les mots-clés : un cycle normé, des outils qui mesurent chacun autre chose
 
@@ -49,13 +49,13 @@ Pour noter cette provenance, il existe un modèle reconnu : la recommandation W3
 
 Google encadre aussi le volume de production. Depuis mars 2024, une règle anti-spam vise **l'abus de contenu à grande échelle** : toute production de masse faite surtout pour manipuler le classement, qu'elle soit écrite par des humains, par une IA ou par les deux ([Search Central, mars 2024](https://developers.google.com/search/blog/2024/03/core-update-spam-policies)). Produire beaucoup n'est pas interdit en soi. Ce qui est visé, c'est un volume qui n'apporte rien au lecteur. Une autre règle vise les contenus de tiers publiés sur un site pour profiter de sa réputation ; elle a été durcie en novembre 2024 ([Search Central, novembre 2024](https://developers.google.com/search/blog/2024/11/site-reputation-abuse?hl=en)). Le modèle « page pilier et grappe d'articles » (un article large relié à des articles précis) vient de HubSpot, un éditeur de logiciel. C'est une pratique, sans étude publiée sur son effet ([HubSpot](https://blog.hubspot.com/marketing/topic-clusters-seo)). Google précise que les scores d'« autorité » des outils tiers ne correspondent à aucun de ses signaux.
 
-| Point | Prescrit | Pratique | Sans source |
-|---|---|---|---|
-| Cycle de veille | ISO 56006 (guide, en vigueur) | ENSSIB, Weka, URFIST | Rythme du cycle |
-| Mesure de la demande | Non | Documentation de chaque outil Google | Règle de croisement entre outils |
-| Provenance des chiffres | Non (PROV est un standard technique) | W3C PROV | Application au référencement |
-| Volume de production | Non (règle d'une entreprise privée) | Règles anti-spam de Google | Volume plafonné par la capacité de relecture |
-| Analyse des concurrents | Non | Éditeurs d'outils | Relevé manuel des résultats |
+| Point                   | Prescrit                             | Pratique                             | Sans source                                  |
+| ----------------------- | ------------------------------------ | ------------------------------------ | -------------------------------------------- |
+| Cycle de veille         | ISO 56006 (guide, en vigueur)        | ENSSIB, Weka, URFIST                 | Rythme du cycle                              |
+| Mesure de la demande    | Non                                  | Documentation de chaque outil Google | Règle de croisement entre outils             |
+| Provenance des chiffres | Non (PROV est un standard technique) | W3C PROV                             | Application au référencement                 |
+| Volume de production    | Non (règle d'une entreprise privée)  | Règles anti-spam de Google           | Volume plafonné par la capacité de relecture |
+| Analyse des concurrents | Non                                  | Éditeurs d'outils                    | Relevé manuel des résultats                  |
 
 ## Planifier sur trois ans : le seul modèle officiel vient de l'accessibilité
 
@@ -67,14 +67,14 @@ Les administrations britannique et américaine décrivent la vie d'un contenu. C
 
 Le droit fixe la transparence commerciale. L'article 20 de la LCEN (loi pour la confiance dans l'économie numérique, 2004) veut que toute publicité en ligne soit **identifiable comme telle**, avec son annonceur. L'article L. 121-4, 11° du Code de la consommation juge trompeur un contenu rédactionnel payé par une marque sans le dire ([Légifrance, L. 121-4](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044563107)). La loi n° 2023-451 du 9 juin 2023 impose la mention « Publicité » ou « Collaboration commerciale » à toute promotion faite par un influenceur contre une contrepartie ([Vie publique](https://www.vie-publique.fr/loi/288793-loi-influenceurs-proposition-de-loi-delaporte-vojetta)). Les sanctions (jusqu'à 2 ans de prison et 300 000 € d'amende) viennent d'une source secondaire. Les promotions interdites par cette loi, dont celles de produits et d'actes de santé, n'ont pas été lues. L'ARPP, autorité professionnelle de la publicité, ajoute une recommandation sans force de loi ([ARPP](https://www.arpp.org/wp-content/uploads/2021/12/Recommandation-Communication-Publicitaire-Numerique-ARPP.pdf)). Le COPE, enfin, sert de modèle pour l'indépendance, les liens d'intérêts et la correction visible après publication ([COPE, Core Practices](https://moodle2.units.it/pluginfile.php/704078/mod_resource/content/1/COPE_Core_Practices.pdf)). Le référentiel Opquast v5 (2025, 245 règles, licence libre) donne des règles de qualité vérifiables sur les contenus ([Opquast](https://res.cloudinary.com/opquast/image/upload/checklists/OPQUAST-CHECKLIST-FR_2025.pdf)). Le texte de ses règles n'a pas été lu.
 
-| Point | Prescrit | Pratique | Sans source |
-|---|---|---|---|
-| Découpage 3 ans, année, bilan | Oui pour l'accessibilité (organismes concernés) | — | Transposé à l'éditorial |
-| Stratégie, périmètre et hors-périmètre | Non | Halvorson et Rach | — |
-| Propriétaire, date de revue, retrait | Non | GOV.UK, Digital.gov | Rythme de revue par type |
-| Contenu payé, sponsorisé, affilié | LCEN art. 20, L. 121-4 11°, loi 2023-451 | ARPP, COPE | Règle propre à l'affiliation |
-| Correction et plainte | Droit de réponse (loi de 1881, presse) | COPE | — |
-| Équilibre chiffré entre thèmes, durée du calendrier glissant | Non | HubSpot : 1 à 3 mois | Tout chiffre |
+| Point                                                        | Prescrit                                        | Pratique             | Sans source                  |
+| ------------------------------------------------------------ | ----------------------------------------------- | -------------------- | ---------------------------- |
+| Découpage 3 ans, année, bilan                                | Oui pour l'accessibilité (organismes concernés) | —                    | Transposé à l'éditorial      |
+| Stratégie, périmètre et hors-périmètre                       | Non                                             | Halvorson et Rach    | —                            |
+| Propriétaire, date de revue, retrait                         | Non                                             | GOV.UK, Digital.gov  | Rythme de revue par type     |
+| Contenu payé, sponsorisé, affilié                            | LCEN art. 20, L. 121-4 11°, loi 2023-451        | ARPP, COPE           | Règle propre à l'affiliation |
+| Correction et plainte                                        | Droit de réponse (loi de 1881, presse)          | COPE                 | —                            |
+| Équilibre chiffré entre thèmes, durée du calendrier glissant | Non                                             | HubSpot : 1 à 3 mois | Tout chiffre                 |
 
 ## Les temps forts de l'année : peu de dates légales, aucune doctrine sur l'entorse
 
@@ -86,15 +86,15 @@ Pour la santé et les causes publiques, les sources officielles sont l'OMS, l'ON
 
 Le tableau ci-dessous donne les dates **calculées par la session**. Seule la date des soldes de 2027 est confirmée par une source ([Toutsurmesfinances](https://www.toutsurmesfinances.com/argent/?p=1930)).
 
-| Temps fort | 2027 | 2028 | 2029 | Statut |
-|---|---|---|---|---|
-| Soldes d'hiver (début) | mer. 6 janv. | mer. 12 janv. | mer. 10 janv. | Prescrit (arrêté) |
-| Pâques / lundi de Pâques | 28 / 29 mars | 16 / 17 avril | 1er / 2 avril | Lundi férié (prescrit) |
-| Fête des mères | 30 mai | 28 mai | 27 mai | Prescrit (R215-1 CASF) |
-| Fête des pères | 20 juin | 18 juin | 17 juin | Usage, règle non confirmée |
-| Soldes d'été (début) | mer. 23 juin | mer. 28 juin | mer. 27 juin | Prescrit (arrêté) |
-| Black Friday | 26 nov. | 24 nov. | 23 nov. | Usage |
-| Noël | 25 déc. | 25 déc. | 25 déc. | Férié (prescrit) |
+| Temps fort               | 2027         | 2028          | 2029          | Statut                     |
+| ------------------------ | ------------ | ------------- | ------------- | -------------------------- |
+| Soldes d'hiver (début)   | mer. 6 janv. | mer. 12 janv. | mer. 10 janv. | Prescrit (arrêté)          |
+| Pâques / lundi de Pâques | 28 / 29 mars | 16 / 17 avril | 1er / 2 avril | Lundi férié (prescrit)     |
+| Fête des mères           | 30 mai       | 28 mai        | 27 mai        | Prescrit (R215-1 CASF)     |
+| Fête des pères           | 20 juin      | 18 juin       | 17 juin       | Usage, règle non confirmée |
+| Soldes d'été (début)     | mer. 23 juin | mer. 28 juin  | mer. 27 juin  | Prescrit (arrêté)          |
+| Black Friday             | 26 nov.      | 24 nov.       | 23 nov.       | Usage                      |
+| Noël                     | 25 déc.      | 25 déc.       | 25 déc.       | Férié (prescrit)           |
 
 Aucun texte ni aucune charte n'a été trouvé sur **le droit de s'écarter de sa ligne** pour un temps fort. La seule consigne qui fait autorité porte sur la forme, pas sur l'opportunité. Google conseille **une adresse de page (URL) permanente par temps fort, sans l'année**, réutilisée chaque année. L'exemple donné est `/sale/black-friday`. La page doit être créée bien avant l'événement et liée depuis la page d'accueil ([Google Search Central, 2020](https://developers.google.com/search/blog/2020/10/best-practices-black-friday)). John Mueller, porte-parole de Google, ajoute dans des propos rapportés de ne pas supprimer la page ni la cacher aux moteurs hors saison ([Lumar](https://www.lumar.io/office-hours/expired-content/)). Il conseille aussi d'archiver les éditions passées sur des adresses datées ([Search Engine Roundtable](https://www.seroundtable.com/google-recurring-events-items-seo-24372.html)).
 
@@ -108,14 +108,14 @@ Les acteurs publics confirment l'avance nécessaire pour un temps fort de santé
 
 L'année N-1 compte pour une raison technique. Search Console garde 16 mois de données. Comparer un événement à celui de l'année d'avant n'est possible que dans cette fenêtre. Au-delà, il faut avoir **exporté les données** ([aide Search Console](https://support.google.com/webmasters/answer/96568)). Google permet de comparer deux périodes et propose des vues par semaine et par mois ([Search Central, décembre 2025](https://developers.google.com/search/blog/2025/12/weekly-monthly-views-search-console?hl=fr)). La page réutilisée d'une année sur l'autre reste le vrai levier, puisque l'âge et les liens dominent les premiers résultats.
 
-| Jalon (déduit, aucune norme) | Ce qui se fait | Appui |
-|---|---|---|
-| Après l'événement, pour l'année suivante (N-1) | Bilan comparé, export des données, notes de ce qui a manqué ; la page reste en ligne | Search Console (16 mois) |
-| 6 mois avant | Calendrier de l'année arrêté, sujets choisis, sources officielles repérées | Commerce (LSA) ; dates légales connues |
-| 3 mois avant | Page publiée ou mise à jour à son adresse permanente, liée depuis l'accueil | Google (« bien avant »), Ahrefs, guides 60-90 jours |
-| 1 à 1,5 mois avant | Dernière mise à jour avant la montée de la demande ; commande des kits publics | Think with Google (5 semaines) ; Santé publique France |
-| Jour J | Mise en avant, sans réécriture profonde | Propos rapportés de Mueller |
-| 2 à 4 semaines après | Bilan, retour au jalon N-1 | Search Console |
+| Jalon (déduit, aucune norme)                   | Ce qui se fait                                                                       | Appui                                                  |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| Après l'événement, pour l'année suivante (N-1) | Bilan comparé, export des données, notes de ce qui a manqué ; la page reste en ligne | Search Console (16 mois)                               |
+| 6 mois avant                                   | Calendrier de l'année arrêté, sujets choisis, sources officielles repérées           | Commerce (LSA) ; dates légales connues                 |
+| 3 mois avant                                   | Page publiée ou mise à jour à son adresse permanente, liée depuis l'accueil          | Google (« bien avant »), Ahrefs, guides 60-90 jours    |
+| 1 à 1,5 mois avant                             | Dernière mise à jour avant la montée de la demande ; commande des kits publics       | Think with Google (5 semaines) ; Santé publique France |
+| Jour J                                         | Mise en avant, sans réécriture profonde                                              | Propos rapportés de Mueller                            |
+| 2 à 4 semaines après                           | Bilan, retour au jalon N-1                                                           | Search Console                                         |
 
 Un point limite la planification lointaine. Plusieurs dates ne sont connues que tard : le calendrier scolaire (publié environ 14 mois avant la rentrée), le thème de la Journée mondiale de la santé, les dates de la Fête de la science, et les opérations décidées par les enseignes (French Days, Prime Day). Un calendrier sur 3 ans contient donc forcément des **dates à confirmer**.
 
@@ -123,31 +123,31 @@ Un point limite la planification lointaine. Plusieurs dates ne sont connues que 
 
 Le socle sert des projets aux sujets inconnus d'avance. Il doit donc porter la méthode et les obligations, jamais le fond. Les exigences ci-dessous découlent des sections précédentes. Leur colonne « Statut » reprend le statut de la règle qui les fonde. Celles marquées « Sans source » sont des choix de conception que le propriétaire du socle doit trancher.
 
-| N° | Exigence pour l'outil | Fondement | Statut |
-|---|---|---|---|
-| 1 | Une fiche par source : émetteur, type (autorité publique, société savante, revue à comité, entreprise, association), auteur, date de publication, date de mise à jour, date de consultation, adresse ou DOI, objectif déclaré, liens d'intérêts | ISO 690, CRAAP, OMS et NAM | Pratique (ISO 690 volontaire) |
-| 2 | Deux notes séparées : fiabilité de la source (A à F, F par défaut) et crédibilité de chaque affirmation (1 à 6), avec leur historique | Code de l'Amirauté | Pratique |
-| 3 | Refus de publier une affirmation sans source d'origine identifiée ; une source secondaire pointe vers sa source primaire | Chartes Munich, SNJ, FIJ | Pratique |
-| 4 | Statut de chaque passage : fait, analyse ou opinion | Chartes de journalistes | Pratique |
-| 5 | Champ « domaine sensible » (santé, argent, sécurité) qui exige des sources de plus haute autorité ; en santé et nutrition, renvoi au registre européen des allégations | Règlement 1924/2006 ; E-E-A-T et YMYL | Prescrit pour l'allégation commerciale ; pratique pour le reste |
-| 6 | Signaux visibles sur chaque contenu : auteur et fonction, date de publication, date de relecture, sources avec liens, mention de l'usage d'une IA | Google people-first, OMS et NAM | Pratique |
-| 7 | Chaque chiffre de veille porte sa provenance : outil, rapport, date d'extraction, période couverte, zone, langue, filtres, termes comparés, auteur de l'extraction | W3C PROV et documentation des outils | Pratique (application sans source) |
-| 8 | Natures de chiffres jamais additionnées entre elles : clics et impressions reçus, moyenne mensuelle, indice relatif 0-100, fourchette | Documentation Google | Pratique |
-| 9 | Export régulier des données de Search Console avant 16 mois | Search Console | Pratique |
-| 10 | Cycle de veille paramétrable : besoins, cadrage, collecte et analyse, recommandation, validation, communication ; ne jamais afficher « conforme » à une norme annulée | ISO 56006 | Prescrit (guide en vigueur, sans certification) |
-| 11 | Chaque sujet part d'un besoin documenté ; le volume publié suit la capacité de relecture humaine | Règle anti-spam de Google (2024) | Pratique ; plafond sans source |
-| 12 | Trois horizons liés : stratégie sur 3 ans (finalité, publics, périmètre, hors-périmètre), plan annuel avec état des actions, bilan publié | Schéma RGAA ; Halvorson et Rach | Prescrit pour l'accessibilité ; emprunt sans source pour l'éditorial |
-| 13 | Propriétaire, suppléant et date de revue par contenu ; rappel automatique ; revue trimestrielle des pages d'entrée | GOV.UK, Digital.gov | Pratique |
-| 14 | Fin de vie en trois issues (mise à jour, retrait visible avec bandeau, dépublication), réservée à un rôle d'édition, avec trace conservée | GOV.UK | Pratique |
-| 15 | Contenu financé, sponsorisé ou affilié : mention obligatoire et annonceur nommé avant publication ; publication refusée sans eux | LCEN art. 20 ; C. conso L. 121-4 11° ; loi 2023-451 | Prescrit |
-| 16 | Correction datée et visible sur la page ; voie de plainte | COPE | Pratique |
-| 17 | Calendrier des temps forts avec un statut par date : légale (soldes, fête des mères, fériés, calendrier scolaire), officielle publique (OMS, ONU, Santé publique France), associative, commerciale ; règle de calcul stockée et date « à confirmer » tant que la source ne l'a pas publiée | Code de commerce et arrêté de 2019, CASF R215-1, Code du travail L3133-1 | Prescrit pour les dates légales |
-| 18 | Zones géographiques : dates propres à l'Alsace-Moselle, à chaque département d'outre-mer et aux départements frontaliers pour les soldes | L3133-1, décret de 1983, arrêté des soldes | Prescrit |
-| 19 | Une page permanente par temps fort, adresse sans année, éditions passées archivées sur des adresses datées ; jamais supprimée hors saison | Google (2020) et propos de Mueller | Pratique |
-| 20 | Entorse à la ligne : fiche de justification obligatoire (public touché, source officielle, renvoi vers les pages permanentes, mention saisonnière), validée par un humain | Aucune | Sans source |
-| 21 | Toute annonce de baisse de prix porte un prix de référence vérifiable (le plus bas des 30 jours) | Code de la consommation L112-1-1 | Prescrit |
-| 22 | Rétroplanning par temps fort, paramétrable par projet : bilan et export dès l'événement passé, choix à 6 mois, publication à 3 mois, dernière mise à jour à 1 mois | Recoupement de Google, Ahrefs, LSA, Santé publique France | Sans source (aucun délai officiel) |
-| 23 | Chaque règle du socle affiche son statut (prescrit, pratique, sans source) et sa source, pour qu'un projet sache ce qu'il peut assouplir | Exigence de la demande | Sans source |
+| N°  | Exigence pour l'outil                                                                                                                                                                                                                                                                      | Fondement                                                                | Statut                                                               |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| 1   | Une fiche par source : émetteur, type (autorité publique, société savante, revue à comité, entreprise, association), auteur, date de publication, date de mise à jour, date de consultation, adresse ou DOI, objectif déclaré, liens d'intérêts                                            | ISO 690, CRAAP, OMS et NAM                                               | Pratique (ISO 690 volontaire)                                        |
+| 2   | Deux notes séparées : fiabilité de la source (A à F, F par défaut) et crédibilité de chaque affirmation (1 à 6), avec leur historique                                                                                                                                                      | Code de l'Amirauté                                                       | Pratique                                                             |
+| 3   | Refus de publier une affirmation sans source d'origine identifiée ; une source secondaire pointe vers sa source primaire                                                                                                                                                                   | Chartes Munich, SNJ, FIJ                                                 | Pratique                                                             |
+| 4   | Statut de chaque passage : fait, analyse ou opinion                                                                                                                                                                                                                                        | Chartes de journalistes                                                  | Pratique                                                             |
+| 5   | Champ « domaine sensible » (santé, argent, sécurité) qui exige des sources de plus haute autorité ; en santé et nutrition, renvoi au registre européen des allégations                                                                                                                     | Règlement 1924/2006 ; E-E-A-T et YMYL                                    | Prescrit pour l'allégation commerciale ; pratique pour le reste      |
+| 6   | Signaux visibles sur chaque contenu : auteur et fonction, date de publication, date de relecture, sources avec liens, mention de l'usage d'une IA                                                                                                                                          | Google people-first, OMS et NAM                                          | Pratique                                                             |
+| 7   | Chaque chiffre de veille porte sa provenance : outil, rapport, date d'extraction, période couverte, zone, langue, filtres, termes comparés, auteur de l'extraction                                                                                                                         | W3C PROV et documentation des outils                                     | Pratique (application sans source)                                   |
+| 8   | Natures de chiffres jamais additionnées entre elles : clics et impressions reçus, moyenne mensuelle, indice relatif 0-100, fourchette                                                                                                                                                      | Documentation Google                                                     | Pratique                                                             |
+| 9   | Export régulier des données de Search Console avant 16 mois                                                                                                                                                                                                                                | Search Console                                                           | Pratique                                                             |
+| 10  | Cycle de veille paramétrable : besoins, cadrage, collecte et analyse, recommandation, validation, communication ; ne jamais afficher « conforme » à une norme annulée                                                                                                                      | ISO 56006                                                                | Prescrit (guide en vigueur, sans certification)                      |
+| 11  | Chaque sujet part d'un besoin documenté ; le volume publié suit la capacité de relecture humaine                                                                                                                                                                                           | Règle anti-spam de Google (2024)                                         | Pratique ; plafond sans source                                       |
+| 12  | Trois horizons liés : stratégie sur 3 ans (finalité, publics, périmètre, hors-périmètre), plan annuel avec état des actions, bilan publié                                                                                                                                                  | Schéma RGAA ; Halvorson et Rach                                          | Prescrit pour l'accessibilité ; emprunt sans source pour l'éditorial |
+| 13  | Propriétaire, suppléant et date de revue par contenu ; rappel automatique ; revue trimestrielle des pages d'entrée                                                                                                                                                                         | GOV.UK, Digital.gov                                                      | Pratique                                                             |
+| 14  | Fin de vie en trois issues (mise à jour, retrait visible avec bandeau, dépublication), réservée à un rôle d'édition, avec trace conservée                                                                                                                                                  | GOV.UK                                                                   | Pratique                                                             |
+| 15  | Contenu financé, sponsorisé ou affilié : mention obligatoire et annonceur nommé avant publication ; publication refusée sans eux                                                                                                                                                           | LCEN art. 20 ; C. conso L. 121-4 11° ; loi 2023-451                      | Prescrit                                                             |
+| 16  | Correction datée et visible sur la page ; voie de plainte                                                                                                                                                                                                                                  | COPE                                                                     | Pratique                                                             |
+| 17  | Calendrier des temps forts avec un statut par date : légale (soldes, fête des mères, fériés, calendrier scolaire), officielle publique (OMS, ONU, Santé publique France), associative, commerciale ; règle de calcul stockée et date « à confirmer » tant que la source ne l'a pas publiée | Code de commerce et arrêté de 2019, CASF R215-1, Code du travail L3133-1 | Prescrit pour les dates légales                                      |
+| 18  | Zones géographiques : dates propres à l'Alsace-Moselle, à chaque département d'outre-mer et aux départements frontaliers pour les soldes                                                                                                                                                   | L3133-1, décret de 1983, arrêté des soldes                               | Prescrit                                                             |
+| 19  | Une page permanente par temps fort, adresse sans année, éditions passées archivées sur des adresses datées ; jamais supprimée hors saison                                                                                                                                                  | Google (2020) et propos de Mueller                                       | Pratique                                                             |
+| 20  | Entorse à la ligne : fiche de justification obligatoire (public touché, source officielle, renvoi vers les pages permanentes, mention saisonnière), validée par un humain                                                                                                                  | Aucune                                                                   | Sans source                                                          |
+| 21  | Toute annonce de baisse de prix porte un prix de référence vérifiable (le plus bas des 30 jours)                                                                                                                                                                                           | Code de la consommation L112-1-1                                         | Prescrit                                                             |
+| 22  | Rétroplanning par temps fort, paramétrable par projet : bilan et export dès l'événement passé, choix à 6 mois, publication à 3 mois, dernière mise à jour à 1 mois                                                                                                                         | Recoupement de Google, Ahrefs, LSA, Santé publique France                | Sans source (aucun délai officiel)                                   |
+| 23  | Chaque règle du socle affiche son statut (prescrit, pratique, sans source) et sa source, pour qu'un projet sache ce qu'il peut assouplir                                                                                                                                                   | Exigence de la demande                                                   | Sans source                                                          |
 
 ## Conclusion
 
@@ -159,14 +159,14 @@ Deux faits changent aussi la façon de penser l'anticipation. D'abord, l'âge d'
 
 ## Boîtes à outils Dunod consultées le 29/11/2026
 
-| Ouvrage | Édition | Lu |
-|---|---|---|
-| La boîte à outils écrire pour le Web (M. Gani) | 2e éd., 2022 | sommaire complet, outils 1 et 2 (extrait) |
-| La boîte à outils du SEO (B. Thiers) | 2021 | sommaire complet, outil 1 (extrait) |
-| La boîte à outils de l'Inbound marketing et du growth hacking (S. Truphème) | 2018 | sommaire complet, outil 1 (extrait) |
-| La boîte à outils du personal branding | 2021 | sommaire, introduction du dossier 1 (extrait) |
-| La boîte à outils du marketing de soi | 2016 | sommaire (ouvrage entier fourni, non lu en entier) |
-| La boîte à outils des réseaux sociaux | 4e éd., 2016 | sommaire (ouvrage entier fourni, édition périmée : Google+, Vine, Periscope) |
+| Ouvrage                                                                     | Édition      | Lu                                                                           |
+| --------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------- |
+| La boîte à outils écrire pour le Web (M. Gani)                              | 2e éd., 2022 | sommaire complet, outils 1 et 2 (extrait)                                    |
+| La boîte à outils du SEO (B. Thiers)                                        | 2021         | sommaire complet, outil 1 (extrait)                                          |
+| La boîte à outils de l'Inbound marketing et du growth hacking (S. Truphème) | 2018         | sommaire complet, outil 1 (extrait)                                          |
+| La boîte à outils du personal branding                                      | 2021         | sommaire, introduction du dossier 1 (extrait)                                |
+| La boîte à outils du marketing de soi                                       | 2016         | sommaire (ouvrage entier fourni, non lu en entier)                           |
+| La boîte à outils des réseaux sociaux                                       | 4e éd., 2016 | sommaire (ouvrage entier fourni, édition périmée : Google+, Vine, Periscope) |
 
 Titres des autres outils cités (veille, rétroplanning, triangulation des sources, qualité des sources de
 données, KPI, e-réputation, crise) : relevés dans le catalogue des boîtes à outils, titres seuls.

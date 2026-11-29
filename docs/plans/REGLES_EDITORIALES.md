@@ -1,6 +1,7 @@
 # Plan : registre des règles éditoriales (socle 1.24.0)
 
-Statut : **proposition**, mots validés le 29/11/2026 ; plan à approuver avant le plan de construction.
+Statut : **fait** le 29/11/2026 (socle 1.24.0). Plan de construction et écarts assumés :
+`docs/plans/REGLES_EDITORIALES_CONSTRUCTION.md`.
 Date : 29/11/2026. Remplace, pour la version 1.24.0, le plan `VEILLE_EDITORIALE.md` (reporté, §10).
 
 ## 1. Intention
@@ -164,50 +165,50 @@ certifiable et « ne pas se dire conforme à une norme annulée » relève de la
 l'information ; elle reste `pratique`. Date « à revoir » : 12 mois. Les sources
 issues d'extraits portent `lue_en_entier = faux`. Force et application initiales :
 
-| Code | Famille | Règle | Force | Application |
-|---|---|---|---|---|
-| ED-001 | sources | Une fiche par source : émetteur, type, auteur, dates de publication, de mise à jour et de consultation, adresse, liens d'intérêts | pratique | aucune |
-| ED-002 | sources | Deux notes séparées : fiabilité de la source (A à F) et crédibilité de l'affirmation (1 à 6) | pratique | aucune |
-| ED-003 | sources | Pas d'article publié sans source d'origine | pratique | bloque (`sources`) |
-| ED-004 | redaction | Distinguer fait, analyse et opinion | pratique | aucune |
-| ED-005 | sources | Domaine sensible (santé, argent, sécurité) : sources de plus haute autorité ; allégation alimentaire vérifiée au registre européen | texte (allégations) | aucune |
-| ED-006 | transparence | Sur chaque article : auteur et fonction, dates, sources, usage d'une IA | pratique | bloque (`auteur`) en partie |
-| ED-007 | veille | Chaque chiffre de veille porte sa provenance : outil, date, période, zone, langue, auteur | pratique | aucune |
-| ED-008 | mesure | Ne jamais additionner des chiffres de nature différente | pratique | aucune |
-| ED-009 | mesure | Exporter les données des outils de mesure avant leur durée de conservation | pratique | aucune |
-| ED-010 | veille | Cycle de veille écrit et réglable ; ne jamais se dire conforme à une norme annulée | pratique (guide ISO en vigueur, non certifiable) | aucune |
-| ED-011 | publication | Chaque sujet part d'un besoin écrit ; le volume publié suit la capacité de relecture humaine | pratique | aucune |
-| ED-012 | gouvernance | Trois horizons liés : stratégie pluriannuelle, plan annuel, bilan | pratique (modèle emprunté au schéma d'accessibilité) | aucune |
-| ED-013 | cycle_de_vie | Propriétaire, suppléant et date de revue par contenu, avec rappel | pratique | rappel (`delai_relecture_mois`) en partie |
-| ED-014 | cycle_de_vie | Fin de vie en trois issues : mise à jour, retrait visible, dépublication | pratique | aucune |
-| ED-015 | transparence | Contenu payé ou affilié : mention et annonceur obligatoires avant publication | texte | aucune |
-| ED-016 | publication | Correction datée et visible ; un moyen de se plaindre | pratique | aucune |
-| ED-017 | calendrier | Chaque temps fort porte son statut (légal, officiel, commercial) et sa règle de calcul | texte (dates légales) | aucune |
-| ED-018 | calendrier | Dates propres aux zones (Alsace-Moselle, outre-mer, départements frontaliers) | texte | aucune |
-| ED-019 | referencement | Une page permanente par temps fort, adresse sans l'année, gardée hors saison | pratique | aucune |
-| ED-020 | calendrier | Entorse à la ligne éditoriale : fiche de justification validée par un humain | sans_source | aucune |
-| ED-021 | transparence | Toute baisse de prix annoncée porte le prix le plus bas des 30 jours précédents | texte | aucune |
-| ED-022 | calendrier | Rétroplanning par temps fort, réglable par projet | sans_source | aucune |
-| ED-023 | gouvernance | Chaque règle affiche sa force et sa source | sans_source (décision du propriétaire) | bloque (ce registre) |
-| ED-024 | gouvernance | Une ligne éditoriale écrite : objectifs, publics, sujets traités et refusés, rythme, formats, ton | pratique | aucune |
-| ED-025 | gouvernance | Publics visés décrits (3 à 5 au plus) ; chaque contenu dit à qui il s'adresse en priorité | pratique | aucune |
-| ED-026 | mesure | Indicateurs et tableau de bord par étape du parcours du lecteur | pratique | aucune |
-| ED-027 | redaction | Charte de rédaction : langage clair, phrases courtes, écriture non discriminante | pratique | aucune |
-| ED-028 | referencement | Portefeuille de mots-clés équilibré entre les intentions de recherche | pratique | aucune |
-| ED-029 | referencement | Arborescence décidée avant le contenu, écrite comme règle de l'installation | pratique | aucune |
-| ED-030 | referencement | Lisibilité par les moteurs de réponse par IA | pratique | aucune |
-| ED-031 | publication | Sobriété éditoriale : publier moins, retirer l'inutile | pratique | aucune |
-| ED-032 | redaction | Accessibilité du texte et version facile à lire et à comprendre quand le public l'exige | texte (organismes soumis à l'accessibilité) / pratique | aucune |
-| ED-033 | publication | Catalogue des formats avec un gabarit par format | pratique | aucune |
-| ED-034 | veille | Types de veille nommés (marché, prix, référencement, réseaux sociaux, réglementation, médias) | pratique | aucune |
-| ED-035 | gouvernance | E-réputation et crise : réponse, droit de réponse, avis négatif | pratique (droit de réponse : texte) | aucune |
-| ED-036 | redaction | Contrôle des coquilles avant publication | pratique | aucune |
-| ED-037 | gouvernance | Écriture avec les lecteurs : retours, questions, coconception | pratique | aucune |
-| ED-038 | referencement | Popularité par des liens venus d'autres sites de confiance ; jamais d'achat de liens | pratique | aucune |
-| ED-039 | publication | Chaque contenu rattaché à une étape du parcours du lecteur | pratique | aucune |
-| ED-040 | referencement | Longue traîne et types de pages pensés ; pas de doublon interne | pratique | alerte (`requete_en_double`) en partie |
-| ED-041 | transparence | Rédaction confiée à une IA : règle écrite de l'installation (permis, interdit, relu) | sans_source | aucune |
-| ED-042 | publication | Contenu gratuit ou réservé : règle écrite de l'installation | sans_source | aucune |
+| Code   | Famille       | Règle                                                                                                                              | Force                                                  | Application                               |
+| ------ | ------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------- |
+| ED-001 | sources       | Une fiche par source : émetteur, type, auteur, dates de publication, de mise à jour et de consultation, adresse, liens d'intérêts  | pratique                                               | aucune                                    |
+| ED-002 | sources       | Deux notes séparées : fiabilité de la source (A à F) et crédibilité de l'affirmation (1 à 6)                                       | pratique                                               | aucune                                    |
+| ED-003 | sources       | Pas d'article publié sans source d'origine                                                                                         | pratique                                               | bloque (`sources`)                        |
+| ED-004 | redaction     | Distinguer fait, analyse et opinion                                                                                                | pratique                                               | aucune                                    |
+| ED-005 | sources       | Domaine sensible (santé, argent, sécurité) : sources de plus haute autorité ; allégation alimentaire vérifiée au registre européen | texte (allégations)                                    | aucune                                    |
+| ED-006 | transparence  | Sur chaque article : auteur et fonction, dates, sources, usage d'une IA                                                            | pratique                                               | bloque (`auteur`) en partie               |
+| ED-007 | veille        | Chaque chiffre de veille porte sa provenance : outil, date, période, zone, langue, auteur                                          | pratique                                               | aucune                                    |
+| ED-008 | mesure        | Ne jamais additionner des chiffres de nature différente                                                                            | pratique                                               | aucune                                    |
+| ED-009 | mesure        | Exporter les données des outils de mesure avant leur durée de conservation                                                         | pratique                                               | aucune                                    |
+| ED-010 | veille        | Cycle de veille écrit et réglable ; ne jamais se dire conforme à une norme annulée                                                 | pratique (guide ISO en vigueur, non certifiable)       | aucune                                    |
+| ED-011 | publication   | Chaque sujet part d'un besoin écrit ; le volume publié suit la capacité de relecture humaine                                       | pratique                                               | aucune                                    |
+| ED-012 | gouvernance   | Trois horizons liés : stratégie pluriannuelle, plan annuel, bilan                                                                  | pratique (modèle emprunté au schéma d'accessibilité)   | aucune                                    |
+| ED-013 | cycle_de_vie  | Propriétaire, suppléant et date de revue par contenu, avec rappel                                                                  | pratique                                               | rappel (`delai_relecture_mois`) en partie |
+| ED-014 | cycle_de_vie  | Fin de vie en trois issues : mise à jour, retrait visible, dépublication                                                           | pratique                                               | aucune                                    |
+| ED-015 | transparence  | Contenu payé ou affilié : mention et annonceur obligatoires avant publication                                                      | texte                                                  | aucune                                    |
+| ED-016 | publication   | Correction datée et visible ; un moyen de se plaindre                                                                              | pratique                                               | aucune                                    |
+| ED-017 | calendrier    | Chaque temps fort porte son statut (légal, officiel, commercial) et sa règle de calcul                                             | texte (dates légales)                                  | aucune                                    |
+| ED-018 | calendrier    | Dates propres aux zones (Alsace-Moselle, outre-mer, départements frontaliers)                                                      | texte                                                  | aucune                                    |
+| ED-019 | referencement | Une page permanente par temps fort, adresse sans l'année, gardée hors saison                                                       | pratique                                               | aucune                                    |
+| ED-020 | calendrier    | Entorse à la ligne éditoriale : fiche de justification validée par un humain                                                       | sans_source                                            | aucune                                    |
+| ED-021 | transparence  | Toute baisse de prix annoncée porte le prix le plus bas des 30 jours précédents                                                    | texte                                                  | aucune                                    |
+| ED-022 | calendrier    | Rétroplanning par temps fort, réglable par projet                                                                                  | sans_source                                            | aucune                                    |
+| ED-023 | gouvernance   | Chaque règle affiche sa force et sa source                                                                                         | sans_source (décision du propriétaire)                 | bloque (ce registre)                      |
+| ED-024 | gouvernance   | Une ligne éditoriale écrite : objectifs, publics, sujets traités et refusés, rythme, formats, ton                                  | pratique                                               | aucune                                    |
+| ED-025 | gouvernance   | Publics visés décrits (3 à 5 au plus) ; chaque contenu dit à qui il s'adresse en priorité                                          | pratique                                               | aucune                                    |
+| ED-026 | mesure        | Indicateurs et tableau de bord par étape du parcours du lecteur                                                                    | pratique                                               | aucune                                    |
+| ED-027 | redaction     | Charte de rédaction : langage clair, phrases courtes, écriture non discriminante                                                   | pratique                                               | aucune                                    |
+| ED-028 | referencement | Portefeuille de mots-clés équilibré entre les intentions de recherche                                                              | pratique                                               | aucune                                    |
+| ED-029 | referencement | Arborescence décidée avant le contenu, écrite comme règle de l'installation                                                        | pratique                                               | aucune                                    |
+| ED-030 | referencement | Lisibilité par les moteurs de réponse par IA                                                                                       | pratique                                               | aucune                                    |
+| ED-031 | publication   | Sobriété éditoriale : publier moins, retirer l'inutile                                                                             | pratique                                               | aucune                                    |
+| ED-032 | redaction     | Accessibilité du texte et version facile à lire et à comprendre quand le public l'exige                                            | texte (organismes soumis à l'accessibilité) / pratique | aucune                                    |
+| ED-033 | publication   | Catalogue des formats avec un gabarit par format                                                                                   | pratique                                               | aucune                                    |
+| ED-034 | veille        | Types de veille nommés (marché, prix, référencement, réseaux sociaux, réglementation, médias)                                      | pratique                                               | aucune                                    |
+| ED-035 | gouvernance   | E-réputation et crise : réponse, droit de réponse, avis négatif                                                                    | pratique (droit de réponse : texte)                    | aucune                                    |
+| ED-036 | redaction     | Contrôle des coquilles avant publication                                                                                           | pratique                                               | aucune                                    |
+| ED-037 | gouvernance   | Écriture avec les lecteurs : retours, questions, coconception                                                                      | pratique                                               | aucune                                    |
+| ED-038 | referencement | Popularité par des liens venus d'autres sites de confiance ; jamais d'achat de liens                                               | pratique                                               | aucune                                    |
+| ED-039 | publication   | Chaque contenu rattaché à une étape du parcours du lecteur                                                                         | pratique                                               | aucune                                    |
+| ED-040 | referencement | Longue traîne et types de pages pensés ; pas de doublon interne                                                                    | pratique                                               | alerte (`requete_en_double`) en partie    |
+| ED-041 | transparence  | Rédaction confiée à une IA : règle écrite de l'installation (permis, interdit, relu)                                               | sans_source                                            | aucune                                    |
+| ED-042 | publication   | Contenu gratuit ou réservé : règle écrite de l'installation                                                                        | sans_source                                            | aucune                                    |
 
 Règles déjà appliquées par la base et à relier au registre, avec leur code de manque : longueur du
 titre et de la description (`titre`, `description`), texte non vide (`corps`), relecture
@@ -239,11 +240,11 @@ code de sa règle.
 
 ## 9. Approches étudiées
 
-| # | Approche | Retenue |
-|---|---|---|
-| 1 | **Registre en base dans le socle**, versionné, relié aux contrôles existants | **Oui** (choix du propriétaire, 29/11/2026) |
-| 2 | Un fichier par règle dans le dépôt, cité par les messages | Non : invisible dans l'application, pas de réglage par projet |
-| 3 | Ranger les règles dans le registre de l'application ou la grille de conformité | Non : mélange « ce qui est construit » et « ce qui fait règle » |
+| #   | Approche                                                                       | Retenue                                                         |
+| --- | ------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| 1   | **Registre en base dans le socle**, versionné, relié aux contrôles existants   | **Oui** (choix du propriétaire, 29/11/2026)                     |
+| 2   | Un fichier par règle dans le dépôt, cité par les messages                      | Non : invisible dans l'application, pas de réglage par projet   |
+| 3   | Ranger les règles dans le registre de l'application ou la grille de conformité | Non : mélange « ce qui est construit » et « ce qui fait règle » |
 
 ## 10. Après cette version : la veille
 
