@@ -102,3 +102,13 @@ test("sources : libellé et adresse, ligne sans adresse ignorée", () => {
     ],
   );
 });
+
+test("manques : chaque message cite le code de sa règle éditoriale (socle 1.24.0)", () => {
+  const sansSource = { ...article, sources: "" };
+  const m = manquesSaisie(sansSource, REGLAGES_PAR_DEFAUT).find((x) => x.code === "sources");
+  assert.equal(m?.message, "Source manquante (adresse https://). Règle ED-003.");
+  const vide = { ...article, titre: "Court", corps: "" };
+  const codes = manquesSaisie(vide, REGLAGES_PAR_DEFAUT);
+  assert.match(codes.find((x) => x.code === "titre")?.message ?? "", / Règle ED-044\.$/);
+  assert.match(codes.find((x) => x.code === "corps")?.message ?? "", / Règle ED-045\.$/);
+});

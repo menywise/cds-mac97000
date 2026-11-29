@@ -239,6 +239,31 @@ export const LONGUEURS = {
 export type Manque = { code: string; message: string };
 
 /**
+ * Règle éditoriale qui fonde chaque manque (registre des règles, socle 1.24.0), miroir de
+ * regle_du_code() : le message d'un manque finit par « Règle ED-xxx. ».
+ */
+export const REGLE_DU_MANQUE: Readonly<Record<string, string>> = {
+  sources: "ED-003",
+  auteur: "ED-006",
+  relecture: "ED-043",
+  titre: "ED-044",
+  description: "ED-044",
+  corps: "ED-045",
+  liens: "ED-046",
+  pilier: "ED-047",
+  liens_interets: "ED-048",
+  evenement: "ED-049",
+  niveau_preuve: "ED-050",
+  references: "ED-051",
+  termes: "ED-052",
+};
+
+const avecRegle = (m: Manque): Manque => {
+  const regle = REGLE_DU_MANQUE[m.code];
+  return regle ? { code: m.code, message: `${m.message} Règle ${regle}.` } : m;
+};
+
+/**
  * Manques calculables pendant la saisie, miroir de manques_contenu : la base reste juge à chaque
  * passage. Les termes interdits ne sont repérés que par la base, sur le texte enregistré.
  */
@@ -304,7 +329,7 @@ export function manquesSaisie(
       });
     }
   }
-  return manques;
+  return manques.map(avecRegle);
 }
 
 /** Source d'un contenu : libellé et adresse https://. */

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { PageShell } from "@/components/cds/SiteHeader";
+import { OngletRegles, useCompteursRegles } from "@/components/editorial/OngletRegles";
 import { ConfirmButton } from "@/components/cds/ConfirmButton";
 import { ImageField } from "@/components/cds/MediaPicker";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -223,6 +224,7 @@ function Poste({ admin }: { admin: boolean }) {
           <TabsTrigger value="articles">Articles</TabsTrigger>
           <TabsTrigger value="pilotage">Pilotage</TabsTrigger>
           <TabsTrigger value="taxonomie">Taxonomie</TabsTrigger>
+          <TabsTrigger value="regles">Règles</TabsTrigger>
           {admin ? <TabsTrigger value="reglages">Réglages</TabsTrigger> : null}
         </TabsList>
         <TabsContent value="articles" className="mt-6 space-y-4">
@@ -255,6 +257,9 @@ function Poste({ admin }: { admin: boolean }) {
         <TabsContent value="taxonomie" className="mt-6 space-y-4">
           <TaxonomiePanneau recharger={recharger} />
           <RecherchePanneau recharger={recharger} />
+        </TabsContent>
+        <TabsContent value="regles" className="mt-6 space-y-4">
+          <OngletRegles admin={admin} />
         </TabsContent>
         {admin ? (
           <TabsContent value="reglages" className="mt-6 space-y-4">
@@ -2026,6 +2031,7 @@ function RecherchePanneau({ recharger }: { recharger: () => Promise<void> }) {
 function PilotagePanneau() {
   const { contenus, maillage, sources } = useContext(Contexte);
   const [sansResultat, setSansResultat] = useState(0);
+  const regles = useCompteursRegles();
   useEffect(() => {
     fetchRecherche()
       .then((r) => setSansResultat(r.sansResultat.length))
@@ -2051,6 +2057,12 @@ function PilotagePanneau() {
     ["Articles aux sources injoignables", sante.sourcesInjoignables, ""],
     ["Articles en concurrence", sante.requetesEnDouble, "même requête visée"],
     ["Recherches sans résultat", sansResultat, "voir l'onglet Taxonomie"],
+    ...(regles
+      ? ([
+          ["Règles à revoir", regles.aRevoir, "voir l'onglet Règles"],
+          ["Règles pas encore outillées", regles.nonOutillees, "écrites, pas encore appliquées"],
+        ] as [string, number, string][])
+      : []),
   ];
   const semaines = calendrier(articles);
   return (
