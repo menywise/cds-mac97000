@@ -4,10 +4,15 @@ import {
   addToCart,
   cartTotals,
   formatAddress,
+  isDigital,
+  isFichier,
+  messageNumerique,
   normalizeCart,
   normalizeShopSettings,
   parseCountries,
   setCartQuantity,
+  shopKindLabel,
+  sujetRenonciation,
 } from "../../src/lib/shop.ts";
 
 const A = "00000000-0000-0000-0000-0000000000b1";
@@ -87,4 +92,24 @@ test("adresse de livraison en lignes lisibles", () => {
     ["1 rue de la Paix", "75002 Paris", "FR"],
   );
   assert.deepEqual(formatAddress("x"), []);
+});
+
+test("accès en ligne (socle 1.25.1) : numérique sans fichier, renonciation nommée", () => {
+  assert.equal(shopKindLabel("acces"), "Accès en ligne");
+  assert.equal(isDigital("acces"), true);
+  assert.equal(isFichier("acces"), false);
+  assert.equal(isFichier("pdf"), true);
+  assert.equal(isDigital("physique"), false);
+  assert.equal(sujetRenonciation(["acces"]), "cet accès en ligne");
+  assert.equal(sujetRenonciation(["pdf", "physique"]), "ces fichiers");
+  assert.equal(sujetRenonciation(["ebook", "acces"]), "ces fichiers et cet accès en ligne");
+  assert.equal(sujetRenonciation(["physique"]), null);
+  assert.match(messageNumerique(["acces"]), /votre profil/);
+  assert.doesNotMatch(messageNumerique(["acces"]), /fichiers/);
+  assert.match(messageNumerique(["pdf"]), /Mes achats/);
+  const settings = normalizeShopSettings({ shipping_cents: 590, countries: ["FR"] });
+  const acces = { price_cents: 2900, quantity: 3, kind: "acces" };
+  assert.equal(cartTotals([acces], settings).total, 2900);
+  assert.equal(cartTotals([acces], settings).shipping, 0);
+  assert.equal(cartTotals([acces], settings).digital, true);
 });

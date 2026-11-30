@@ -14,6 +14,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { getPost, trouverRedirection } from "@/lib/content.functions";
 import { CorpsArticle } from "@/components/cds/CorpsArticle";
+import { ContenuReserve } from "@/components/cds/ContenuReserve";
+import { estReserve } from "@/lib/acces-contenus";
 import { analyserCorps, nombreDeMots, questionsReponses } from "@/lib/corps";
 import { balisesArticle, donneesStructureesArticle, imageAbsolue } from "@/lib/article-donnees";
 import { citerContenu, formaterReference, lienReference } from "@/lib/bibliographie";
@@ -105,6 +107,7 @@ export const Route = createFileRoute("/blog/$slug")({
                     mots: nombreDeMots(post.content),
                     genre: post.genre,
                     relecteurs: post.relecteurs,
+                    reserve: estReserve(loaderData.acces.acces),
                     references: loaderData.references.map((r) => ({
                       titre: r.titre,
                       auteurs: r.auteurs,
@@ -139,7 +142,7 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPostPage() {
-  const { post, comments, related, editorial, etiquettes, fil, serie, references, appel } =
+  const { post, comments, related, editorial, etiquettes, fil, serie, references, appel, acces } =
     Route.useLoaderData();
   const [citation, setCitation] = useState<string | null>(null);
   const auteur = auteurAffiche(post, editorial.auteur_mode);
@@ -280,7 +283,11 @@ function BlogPostPage() {
           />
         ) : null}
 
-        <CorpsArticle texte={post.content} className="mt-6" />
+        {estReserve(acces.acces) ? (
+          <ContenuReserve contenuId={post.id} acces={acces} />
+        ) : (
+          <CorpsArticle texte={post.content} className="mt-6" />
+        )}
 
         {serie && (serie.precedent || serie.suivant) ? (
           <nav

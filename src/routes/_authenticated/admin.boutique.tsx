@@ -20,7 +20,7 @@ import {
   SHOP_KINDS,
   SHOP_SETTINGS_KEY,
   formatAddress,
-  isDigital,
+  isFichier,
   normalizeShopSettings,
   orderStatusLabel,
   parseCountries,
@@ -28,6 +28,8 @@ import {
   type ShopSettings,
 } from "@/lib/shop";
 import { seo } from "@/lib/seo";
+import { fetchOffres, type OffreLecture } from "@/lib/editorial";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const Route = createFileRoute("/_authenticated/admin/boutique")({
   beforeLoad: () => requireFeature("shop"),
@@ -53,6 +55,9 @@ type Product = {
   stock: number | null;
   published: boolean;
   position: number;
+  /** Genre « acces » (socle 1.25.1) : offre de lecture ouverte et durée en jours (vide = sans fin). */
+  offre_id: string | null;
+  duree_jours: number | null;
 };
 type ProductFile = {
   product_id: string;
@@ -173,18 +178,22 @@ function ProductsTab() {
   const [failed, setFailed] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [kind, setKind] = useState("physique");
+  const [offres, setOffres] = useState<OffreLecture[]>([]);
 
   const load = useCallback(async () => {
-    const [p, f] = await Promise.all([
-      supabase
+    const [p, f, o] = await Promise.all([
+      // offre_id et duree_jours (socle 1.25.1) ne sont pas encore dans les types générés.
+      (supabase as unknown as SupabaseClient)
         .from("shop_products")
         .select(
-          "id, slug, title, summary, description, kind, price_cents, image_url, stock, published, position",
+          "id, slug, title, summary, description, kind, price_cents, image_url, stock, published, position, offre_id, duree_jours",
         )
         .order("position")
         .order("created_at", { ascending: false }),
       supabase.from("shop_product_files").select("product_id, path, file_name, size_bytes"),
+      fetchOffres(),
     ]);
+    setOffres(o);
     setFailed(Boolean(p.error || f.error));
     setProducts((p.data ?? []) as Product[]);
     setFiles((f.data ?? []) as ProductFile[]);
@@ -206,7 +215,13 @@ function ProductsTab() {
       return;
     }
     const stockText = String(data.get("stock") ?? "").trim();
-    const { error } = await supabase.from("shop_products").insert({
+    const offreId = String(data.get("offre") ?? "");
+    const dureeText = String(data.get("duree") ?? "").trim();
+    if (kind === "acces" && !offreId) {
+      toast.error("Choisissez l'offre de lecture que cet accès ouvre.");
+      return;
+    }
+    const { error } = await (supabase as unknown as SupabaseClient).from("shop_products").insert({
       title,
       slug: slugify(title) || `produit-${Date.now()}`,
       kind,
@@ -214,6 +229,11 @@ function ProductsTab() {
       summary: String(data.get("summary") ?? "").trim(),
       stock:
         kind === "physique" && stockText !== "" ? Math.max(0, Math.floor(Number(stockText))) : null,
+      offre_id: kind === "acces" ? offreId : null,
+      duree_jours:
+        kind === "acces" && dureeText !== ""
+          ? Math.min(3650, Math.max(1, Math.floor(Number(dureeText))))
+          : null,
       position: (products ?? []).length,
     });
     if (error) {
@@ -224,7 +244,7 @@ function ProductsTab() {
       return;
     }
     toast.success("Produit créé, non publié.", {
-      description: isDigital(kind) ? "Ajoutez son fichier avant de le publier." : undefined,
+      description: isFichier(kind) ? "Ajoutez son fichier avant de le publier." : undefined,
     });
     form.reset();
     setKind("physique");
@@ -351,6 +371,39 @@ function ProductsTab() {
             className="mt-1"
           />
         </div>
+        {kind === "acces" ? (
+          <>
+            <div>
+              <Label htmlFor="shop-offre">Offre de lecture ouverte</Label>
+              <select
+                id="shop-offre"
+                name="offre"
+                required
+                className="mt-1 h-10 w-full rounded-md border border-border bg-card px-3 text-sm text-foreground"
+              >
+                <option value="">Choisir une offre</option>
+                {offres.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.nom}
+                    {o.active ? "" : " (inactive)"}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <Label htmlFor="shop-duree">Durée en jours (vide = sans fin)</Label>
+              <Input
+                id="shop-duree"
+                name="duree"
+                type="number"
+                min="1"
+                max="3650"
+                step="1"
+                className="mt-1"
+              />
+            </div>
+          </>
+        ) : null}
         {kind === "physique" ? (
           <div>
             <Label htmlFor="shop-stock">Stock (vide = sans limite)</Label>
@@ -406,8 +459,9 @@ function ProductsTab() {
           <ul className="mt-3 space-y-3">
             {products.map((product) => {
               const file = files.find((f) => f.product_id === product.id);
-              const digital = isDigital(product.kind);
-              const missingFile = digital && !file;
+              const fichier = isFichier(product.kind);
+              const missingFile = fichier && !file;
+              const offre = offres.find((o) => o.id === product.offre_id);
               return (
                 <li key={product.id} className="rounded-xl border border-border bg-card p-5">
                   <div className="flex flex-wrap items-center gap-2">
@@ -416,6 +470,11 @@ function ProductsTab() {
                       {shopKindLabel(product.kind)} · {formatPrice(product.price_cents, "EUR")}
                       {product.kind === "physique"
                         ? ` · ${product.stock === null ? "stock sans limite" : `${product.stock} en stock`}`
+                        : ""}
+                      {product.kind === "acces"
+                        ? ` · ouvre « ${offre?.nom ?? "offre inconnue"} » · ${
+                            product.duree_jours ? `${product.duree_jours} jours` : "sans fin"
+                          }`
                         : ""}
                     </span>
                     <label className="ml-auto flex min-h-11 items-center gap-2 text-xs">
@@ -435,7 +494,7 @@ function ProductsTab() {
                     </label>
                   </div>
 
-                  {digital ? (
+                  {fichier ? (
                     <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
                       {file ? (
                         <span className="text-muted-foreground">
@@ -505,8 +564,28 @@ function ProductsTab() {
                             key: "kind",
                             label: "Type",
                             type: "select",
-                            options: SHOP_KINDS.map((k) => ({ value: k.value, label: k.label })),
+                            // Un accès garde son genre (il porte une offre) ; un autre produit ne le prend pas.
+                            options: SHOP_KINDS.filter(
+                              (k) => (k.value === "acces") === (product.kind === "acces"),
+                            ).map((k) => ({ value: k.value, label: k.label })),
                           },
+                          ...(product.kind === "acces"
+                            ? [
+                                {
+                                  key: "offre_id",
+                                  label: "Offre de lecture ouverte",
+                                  type: "select" as const,
+                                  required: true,
+                                  options: offres.map((o) => ({ value: o.id, label: o.nom })),
+                                },
+                                {
+                                  key: "duree_jours",
+                                  label: "Durée en jours (vide = sans fin)",
+                                  type: "number" as const,
+                                  nullable: true,
+                                },
+                              ]
+                            : []),
                           { key: "price_cents", label: "Prix TTC", type: "euros", required: true },
                           ...(product.kind === "physique"
                             ? [
@@ -755,7 +834,7 @@ function OrderDetail({
             <li key={i.id}>
               {i.quantity} × {i.title} ({shopKindLabel(i.kind)}) —{" "}
               {formatPrice(i.unit_price_cents * i.quantity, "EUR")}
-              {isDigital(i.kind)
+              {isFichier(i.kind)
                 ? ` · ${i.downloads} téléchargement${i.downloads > 1 ? "s" : ""}`
                 : ""}
             </li>

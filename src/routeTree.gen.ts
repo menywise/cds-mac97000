@@ -91,6 +91,7 @@ import { Route as AuthenticatedAdminMediathequeRouteImport } from './routes/_aut
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
 import { Route as AuthenticatedAdminModerationRouteImport } from './routes/_authenticated/admin.moderation'
 import { Route as AuthenticatedAdminModulesRouteImport } from './routes/_authenticated/admin.modules'
+import { Route as AuthenticatedAdminOffresLectureRouteImport } from './routes/_authenticated/admin.offres-lecture'
 import { Route as AuthenticatedAdminPagesRouteImport } from './routes/_authenticated/admin.pages'
 import { Route as AuthenticatedAdminPaiementsRouteImport } from './routes/_authenticated/admin.paiements'
 import { Route as AuthenticatedAdminPilotageRouteImport } from './routes/_authenticated/admin.pilotage'
@@ -548,6 +549,12 @@ const AuthenticatedAdminModulesRoute =
     path: '/admin/modules',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminOffresLectureRoute =
+  AuthenticatedAdminOffresLectureRouteImport.update({
+    id: '/admin/offres-lecture',
+    path: '/admin/offres-lecture',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminPagesRoute = AuthenticatedAdminPagesRouteImport.update({
   id: '/admin/pages',
   path: '/admin/pages',
@@ -789,6 +796,7 @@ export interface FileRoutesByFullPath {
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/moderation': typeof AuthenticatedAdminModerationRoute
   '/admin/modules': typeof AuthenticatedAdminModulesRoute
+  '/admin/offres-lecture': typeof AuthenticatedAdminOffresLectureRoute
   '/admin/pages': typeof AuthenticatedAdminPagesRoute
   '/admin/paiements': typeof AuthenticatedAdminPaiementsRoute
   '/admin/pilotage': typeof AuthenticatedAdminPilotageRoute
@@ -901,6 +909,7 @@ export interface FileRoutesByTo {
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/moderation': typeof AuthenticatedAdminModerationRoute
   '/admin/modules': typeof AuthenticatedAdminModulesRoute
+  '/admin/offres-lecture': typeof AuthenticatedAdminOffresLectureRoute
   '/admin/pages': typeof AuthenticatedAdminPagesRoute
   '/admin/paiements': typeof AuthenticatedAdminPaiementsRoute
   '/admin/pilotage': typeof AuthenticatedAdminPilotageRoute
@@ -1015,6 +1024,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/moderation': typeof AuthenticatedAdminModerationRoute
   '/_authenticated/admin/modules': typeof AuthenticatedAdminModulesRoute
+  '/_authenticated/admin/offres-lecture': typeof AuthenticatedAdminOffresLectureRoute
   '/_authenticated/admin/pages': typeof AuthenticatedAdminPagesRoute
   '/_authenticated/admin/paiements': typeof AuthenticatedAdminPaiementsRoute
   '/_authenticated/admin/pilotage': typeof AuthenticatedAdminPilotageRoute
@@ -1129,6 +1139,7 @@ export interface FileRouteTypes {
     | '/admin/messages'
     | '/admin/moderation'
     | '/admin/modules'
+    | '/admin/offres-lecture'
     | '/admin/pages'
     | '/admin/paiements'
     | '/admin/pilotage'
@@ -1241,6 +1252,7 @@ export interface FileRouteTypes {
     | '/admin/messages'
     | '/admin/moderation'
     | '/admin/modules'
+    | '/admin/offres-lecture'
     | '/admin/pages'
     | '/admin/paiements'
     | '/admin/pilotage'
@@ -1354,6 +1366,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/moderation'
     | '/_authenticated/admin/modules'
+    | '/_authenticated/admin/offres-lecture'
     | '/_authenticated/admin/pages'
     | '/_authenticated/admin/paiements'
     | '/_authenticated/admin/pilotage'
@@ -2034,6 +2047,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminModulesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/offres-lecture': {
+      id: '/_authenticated/admin/offres-lecture'
+      path: '/admin/offres-lecture'
+      fullPath: '/admin/offres-lecture'
+      preLoaderRoute: typeof AuthenticatedAdminOffresLectureRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/pages': {
       id: '/_authenticated/admin/pages'
       path: '/admin/pages'
@@ -2266,6 +2286,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
   AuthenticatedAdminModerationRoute: typeof AuthenticatedAdminModerationRoute
   AuthenticatedAdminModulesRoute: typeof AuthenticatedAdminModulesRoute
+  AuthenticatedAdminOffresLectureRoute: typeof AuthenticatedAdminOffresLectureRoute
   AuthenticatedAdminPagesRoute: typeof AuthenticatedAdminPagesRoute
   AuthenticatedAdminPaiementsRoute: typeof AuthenticatedAdminPaiementsRoute
   AuthenticatedAdminPilotageRoute: typeof AuthenticatedAdminPilotageRoute
@@ -2311,6 +2332,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
   AuthenticatedAdminModerationRoute: AuthenticatedAdminModerationRoute,
   AuthenticatedAdminModulesRoute: AuthenticatedAdminModulesRoute,
+  AuthenticatedAdminOffresLectureRoute: AuthenticatedAdminOffresLectureRoute,
   AuthenticatedAdminPagesRoute: AuthenticatedAdminPagesRoute,
   AuthenticatedAdminPaiementsRoute: AuthenticatedAdminPaiementsRoute,
   AuthenticatedAdminPilotageRoute: AuthenticatedAdminPilotageRoute,

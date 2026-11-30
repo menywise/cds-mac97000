@@ -4,6 +4,7 @@
  * changer_statut_contenu, que la base contrôle.
  */
 import { useEffect, useState } from "react";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -46,6 +47,10 @@ export type ContenuEditorial = {
   relecteurs: string[];
   intention: string;
   appel_action_id: string | null;
+  /** Socle 1.25.0 : niveau d'accès, offre et extrait public ; le texte réservé est rechargé. */
+  acces: "public" | "membres" | "offre";
+  offre_id: string | null;
+  extrait_public: string;
   /** Calculés par editorial_etat(). */
   statut_lu: Statut;
   manques: string[];
@@ -64,6 +69,50 @@ export function messageErreur(error: { code?: string; message?: string } | null)
   return "Réessayez dans un instant.";
 }
 
+const brut = supabase as unknown as SupabaseClient;
+
+type LigneAcces = {
+  id: string;
+  acces: "public" | "membres" | "offre";
+  offre_id: string | null;
+  extrait_public: string;
+};
+
+/** Niveau d'accès de chaque contenu ; base antérieure à la 1.25.0 : tout est public. */
+async function lireAccesEditorial(): Promise<Map<string, LigneAcces>> {
+  const { data, error } = await brut
+    .from("contenus_publics")
+    .select("id, acces, offre_id, extrait_public");
+  if (error) return new Map();
+  return new Map(((data ?? []) as LigneAcces[]).map((l) => [l.id, l]));
+}
+
+export type OffreLecture = { id: string; slug: string; nom: string; active: boolean };
+
+/** Offres de lecture (socle 1.25.0) ; liste vide sur une base plus ancienne. */
+export async function fetchOffres(): Promise<OffreLecture[]> {
+  const { data, error } = await brut
+    .from("offres_lecture")
+    .select("id, slug, nom, active")
+    .order("nom");
+  if (error) return [];
+  return (data ?? []) as OffreLecture[];
+}
+
+/** Niveau d'accès d'un article (admins) : la base range le texte à part ou le rend public. */
+export async function enregistrerAcces(
+  id: string,
+  acces: LigneAcces["acces"],
+  offreId: string | null,
+  extrait: string,
+): Promise<string> {
+  const { error } = await brut
+    .from("contenus_publics")
+    .update({ acces, offre_id: acces === "offre" ? offreId : null, extrait_public: extrait })
+    .eq("id", id);
+  return messageErreur(error);
+}
+
 /** Tous les contenus, avec leur statut lu et ce qui leur manque pour publier. */
 export async function fetchEditorial(): Promise<ContenuEditorial[]> {
   const [contenus, etat] = await Promise.all([
@@ -73,10 +122,25 @@ export async function fetchEditorial(): Promise<ContenuEditorial[]> {
   if (contenus.error) throw new Error(messageErreur(contenus.error));
   if (etat.error) throw new Error(messageErreur(etat.error));
   const parId = new Map((etat.data ?? []).map((e) => [e.id, e]));
+  const acces = await lireAccesEditorial();
+  const textes = new Map<string, string>();
+  await Promise.all(
+    [...acces.values()]
+      .filter((a) => a.acces !== "public")
+      .map(async (a) => {
+        const { data } = await brut.rpc("texte_reserve", { _id: a.id });
+        if (typeof data === "string") textes.set(a.id, data);
+      }),
+  );
   return (contenus.data ?? []).map((c) => {
     const e = parId.get(c.id);
+    const a = acces.get(c.id);
     return {
       ...c,
+      corps: textes.get(c.id) ?? c.corps,
+      acces: a?.acces ?? "public",
+      offre_id: a?.offre_id ?? null,
+      extrait_public: a?.extrait_public ?? "",
       type: c.type as TypeContenu,
       statut_lu: (e?.statut_lu ?? "redaction") as Statut,
       manques: e?.manques ?? [],

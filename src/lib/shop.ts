@@ -4,20 +4,47 @@
  * (`shop_start_checkout`) : ce qui est calculé ici ne sert qu'à l'affichage.
  */
 
-export type ShopKind = "physique" | "pdf" | "ebook";
+export type ShopKind = "physique" | "pdf" | "ebook" | "acces";
 
 export const SHOP_KINDS: ReadonlyArray<{ value: ShopKind; label: string; hint: string }> = [
   { value: "physique", label: "Objet", hint: "Expédié par la poste" },
   { value: "pdf", label: "PDF", hint: "Téléchargement immédiat" },
   { value: "ebook", label: "Livre numérique", hint: "Téléchargement immédiat (EPUB)" },
+  { value: "acces", label: "Accès en ligne", hint: "Ouvre une offre de lecture (socle 1.25.1)" },
 ];
 
 export function shopKindLabel(kind: string) {
   return SHOP_KINDS.find((k) => k.value === kind)?.label ?? "Produit";
 }
 
+/** Rien à expédier : un exemplaire, renonciation au droit de rétractation avant paiement. */
 export function isDigital(kind: string) {
+  return isFichier(kind) || kind === "acces";
+}
+
+/** Un fichier à téléverser par l'admin et à télécharger par l'acheteur. */
+export function isFichier(kind: string) {
   return kind === "pdf" || kind === "ebook";
+}
+
+/** Sujet de la renonciation (`RetractionWaiver`), ou `null` si rien n'est livré immédiatement. */
+export function sujetRenonciation(kinds: ReadonlyArray<string>): string | null {
+  const fichiers = kinds.some(isFichier);
+  const acces = kinds.includes("acces");
+  if (fichiers && acces) return "ces fichiers et cet accès en ligne";
+  if (fichiers) return "ces fichiers";
+  if (acces) return "cet accès en ligne";
+  return null;
+}
+
+/** Ce que devient l'achat numérique après paiement (panier, public : vouvoiement). */
+export function messageNumerique(kinds: ReadonlyArray<string>): string {
+  const fichiers = kinds.some(isFichier);
+  const acces = kinds.includes("acces");
+  if (acces && fichiers)
+    return "Dès la confirmation, l'accès s'ouvre (votre profil) et les fichiers se téléchargent (« Mes achats »).";
+  if (acces) return "L'accès s'ouvre dès la confirmation : retrouvez-le dans votre profil.";
+  return "Les fichiers se téléchargent depuis « Mes achats » dès la confirmation.";
 }
 
 export const ORDER_STATUS: Record<string, { label: string; tone: "ok" | "wait" | "off" }> = {

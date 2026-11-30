@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { publicClient } from "@/lib/supabase-public";
 import { check } from "@/lib/check";
 import { readingMinutes } from "@/lib/reading";
@@ -314,11 +315,13 @@ export const getPost = createServerFn({ method: "GET" })
     const parent = rubrique?.parent_id
       ? (rubriques.find((r) => r.id === rubrique.parent_id) ?? null)
       : null;
+    const acces = await lireAcces(client as unknown as SupabaseClient, post.id);
     const suite = check(serieRes, { contexte: "series" }) ?? [];
     const rang = suite.findIndex((a) => a.slug === post.slug);
     const serieInfo = suite[0]?.serie as { slug: string; titre: string } | null | undefined;
     return {
       post,
+      acces,
       comments: comments ?? [],
       related,
       editorial: {
@@ -350,6 +353,39 @@ export const getPost = createServerFn({ method: "GET" })
           : null,
     };
   });
+
+/** Niveau d'accès d'un article (socle 1.25.0). */
+export type AccesArticle = {
+  acces: "public" | "membres" | "offre";
+  extrait: string;
+  offre: { nom: string; slug: string } | null;
+};
+
+/**
+ * Niveau d'accès d'un article, lu à part : une base antérieure à la 1.25.0 n'a pas ces colonnes, et
+ * l'article reste alors public. Le texte réservé n'est jamais lu ici : la page le demande à
+ * texte_reserve(), avec la session du lecteur.
+ */
+async function lireAcces(base: SupabaseClient, id: string): Promise<AccesArticle> {
+  const { data, error } = await base
+    .from(ARTICLES)
+    .select("acces, extrait_public, offre:offres_lecture(nom, slug)")
+    .eq("id", id)
+    .maybeSingle();
+  // Colonne ou table absente (base antérieure à la 1.25.0) : l'article reste public. Toute autre
+  // erreur est une panne et remonte, comme partout ailleurs (check).
+  if (error && !["42703", "42P01", "PGRST200", "PGRST204"].includes(error.code ?? "")) {
+    throw new Error(`Base indisponible (${ARTICLES})`);
+  }
+  if (error || !data) return { acces: "public", extrait: "", offre: null };
+  const d = data as unknown as {
+    acces: string;
+    extrait_public: string;
+    offre: { nom: string; slug: string } | null;
+  };
+  const acces = d.acces === "membres" || d.acces === "offre" ? d.acces : "public";
+  return { acces, extrait: d.extrait_public ?? "", offre: d.offre ?? null };
+}
 
 /**
  * Ancienne adresse du site : nouvelle adresse, ou null. Articles renommés (socle 1.11.0) et toute

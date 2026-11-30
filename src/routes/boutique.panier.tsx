@@ -15,6 +15,8 @@ import {
   cartTotals,
   defaultShopSettings,
   isDigital,
+  messageNumerique,
+  sujetRenonciation,
   setCartQuantity,
   shopKindLabel,
   type ShopSettings,
@@ -273,14 +275,16 @@ function CartPage() {
                       ? "Stripe vous demande l'adresse de livraison puis le paiement par carte."
                       : "Paiement par carte sur la page sécurisée de Stripe."}{" "}
                     {totals.digital
-                      ? "Les fichiers se téléchargent depuis « Mes achats » dès la confirmation."
+                      ? messageNumerique(lines.map((l) => l.product.kind))
                       : "Vous avez 14 jours après réception pour changer d'avis."}
                   </p>
                   {totals.digital ? (
                     <RetractionWaiver
                       checked={waiver}
                       onChange={setWaiver}
-                      subject="ces fichiers"
+                      subject={
+                        sujetRenonciation(lines.map((l) => l.product.kind)) ?? "ces fichiers"
+                      }
                     />
                   ) : null}
                   <Button
