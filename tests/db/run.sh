@@ -6,6 +6,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 node tests/db/blocs_forme.ts supabase/seed || exit 1
+# Un clone juste remixé n'a pas de supabase/migrations (il les reçoit à la fusion du socle) :
+# rien à rejouer, le contrôle de la base est sauté et le dit.
+if [ ! -d supabase/migrations ]; then
+  echo "Pas de supabase/migrations : contrôle de la base sauté (clone sans migrations)."
+  exit 0
+fi
 DB=cds_test
 psql -q -v ON_ERROR_STOP=1 -d postgres -c "DROP DATABASE IF EXISTS $DB" -c "CREATE DATABASE $DB"
 psql -q -v ON_ERROR_STOP=1 -d $DB -f tests/db/supabase-stub.sql
