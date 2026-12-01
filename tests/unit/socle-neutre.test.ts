@@ -122,8 +122,9 @@ test("aucune identité de projet réel dans le socle (racine, src/, docs/, supab
     paths.some((p) => p.endsWith(join("docs", "CLONER.md"))),
     "docs/ est bien parcouru",
   );
-  // Le remix retire supabase/migrations : seul le socle doit le porter.
-  if (!CLONE) {
+  // Le remix retire supabase/migrations : seul le socle doit le porter. Un clone juste remixé
+  // garde sa prise vide : l'absence du dossier suffit (même règle que socle-version.test.ts).
+  if (!CLONE && existsSync(join(DEPOT, "supabase", "migrations"))) {
     assert.ok(
       paths.some((p) => p.includes(join("supabase", "migrations"))),
       "supabase/migrations/ est bien parcouru",
