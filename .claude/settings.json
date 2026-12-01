@@ -10,5 +10,22 @@
         ]
       }
     ]
+  },
+  "permissions": {
+    "allow": [
+      "mcp__Supabase__list_*",
+      "mcp__Supabase__get_*",
+      "mcp__Supabase__search_docs",
+      "mcp__Lovable__list_*",
+      "mcp__Lovable__get_*",
+      "mcp__Lovable__read_file",
+      "mcp__Lovable__grep_files"
+    ],
+    "deny": [
+      "mcp__Lovable__send_message",
+      "mcp__Lovable__create_project",
+      "mcp__Lovable__remix_project",
+      "mcp__Lovable__initiate_project"
+    ]
   }
 }

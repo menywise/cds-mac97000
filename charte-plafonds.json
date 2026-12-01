@@ -41,6 +41,13 @@
     "couleurs": 0,
     "styles": 0
   },
+  "src/components/cds/ContenuReserve.tsx": {
+    "gris": 0,
+    "opacite": 0,
+    "listes": 0,
+    "couleurs": 0,
+    "styles": 0
+  },
   "src/components/cds/CookieBanner.tsx": {
     "gris": 1,
     "opacite": 0,
@@ -183,6 +190,13 @@
   },
   "src/components/cds/SiteHeader.tsx": {
     "gris": 3,
+    "opacite": 0,
+    "listes": 2,
+    "couleurs": 0,
+    "styles": 0
+  },
+  "src/components/editorial/OngletRegles.tsx": {
+    "gris": 0,
     "opacite": 0,
     "listes": 2,
     "couleurs": 0,
@@ -392,6 +406,13 @@
     "styles": 0
   },
   "src/hooks/useUnreadMessages.ts": {
+    "gris": 0,
+    "opacite": 0,
+    "listes": 0,
+    "couleurs": 0,
+    "styles": 0
+  },
+  "src/lib/acces-contenus.ts": {
     "gris": 0,
     "opacite": 0,
     "listes": 0,
@@ -839,6 +860,20 @@
     "couleurs": 0,
     "styles": 0
   },
+  "src/lib/regles-editoriales-regles.ts": {
+    "gris": 0,
+    "opacite": 0,
+    "listes": 0,
+    "couleurs": 0,
+    "styles": 0
+  },
+  "src/lib/regles-editoriales.ts": {
+    "gris": 0,
+    "opacite": 0,
+    "listes": 0,
+    "couleurs": 0,
+    "styles": 0
+  },
   "src/lib/reorder.ts": {
     "gris": 0,
     "opacite": 0,
@@ -1107,6 +1142,13 @@
   },
   "src/routes/_authenticated/admin.modules.tsx": {
     "gris": 3,
+    "opacite": 0,
+    "listes": 0,
+    "couleurs": 0,
+    "styles": 0
+  },
+  "src/routes/_authenticated/admin.offres-lecture.tsx": {
+    "gris": 0,
     "opacite": 0,
     "listes": 0,
     "couleurs": 0,
