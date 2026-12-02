@@ -7,8 +7,8 @@ installation.
 ## Ce qu'il faut savoir avant
 
 - **La référence d'une version est une migration du dépôt du socle**, jamais le journal de
-  migrations de la plateforme. Version courante : **1.25.1**, migration
-  `20261130120000_v1_25_1_acces_achat`.
+  migrations de la plateforme. Version courante : **1.26.0**, migration
+  `20261201120000_v1_26_0_mise_a_niveau_sql`.
 - **Charte de style 2.0 (27/10/2026, code seul, aucune migration).** Fond de page `#eaeff5`, couleurs
   d'état en quatre usages, police du système (Inter retirée de `public/fonts/`), champs blancs. Une
   greffe qui pose `bg-warning` ou `bg-info` en fond pâle passe à `bg-warning-soft` ou
@@ -135,6 +135,8 @@ installation.
   La 1.25.1 (brique) : la base d'abord. Le code 1.25.1 lit l'offre et la durée des produits. Un
   produit « Accès en ligne » ouvre une offre de lecture à la commande payée ; le remboursement
   termine le droit.
+  La 1.26.0 (brique, code seul) : ordre indifférent. Elle apporte `scripts/mise-a-niveau-sql.mjs`
+  (ci-dessous, « Méthode générale ») ; la base reçoit sa ligne au registre et la version.
   Le `LISEZMOI.md` des blocs de chaque version donne l'ordre.
 - **Chaque base dit ce qu'elle embarque.** `socle_versions` liste les versions publiées du socle.
   `socle_installation` trace la vie de cette base (vide dans le socle). Le réglage « socle » de
@@ -171,14 +173,30 @@ installation.
 
 1. **Mesurer.** Dans la base de l'installation : réglage « socle », lignes de `socle_installation`,
    nombre de tables, fonctions, politiques. Comparer au socle.
-2. **Base d'abord.** Passer les blocs SQL de la version visée (dossier `supabase/seed/vX_Y_Z/`) dans
-   l'éditeur SQL du projet, un par un, dans l'ordre, puis le bloc de contrôle. Tous sont
-   rejouables : un bloc passé deux fois ne casse rien. La base passe avant le code, pour que le code
-   fusionné trouve ses tables.
+2. **Base d'abord, en quelques lots.** Depuis le dépôt du socle :
+
+   ```bash
+   node scripts/mise-a-niveau-sql.mjs --de <version suivant celle de la base> --sortie <dossier>
+   ```
+
+   Le script rassemble les blocs SQL de chaque version (dossiers `supabase/seed/vX_Y_Z/`), dans
+   l'ordre, en lots de 40 Ko au plus, avec les blocs propres à une installation (`--socle` pour la
+   base du socle). Un bloc `ALTER TYPE … ADD VALUE` forme un lot à lui seul : l'ajout d'une valeur
+   doit être validé avant d'être lu. Passer chaque lot en une fois dans l'éditeur SQL du projet,
+   dans l'ordre, et s'arrêter à la première erreur. Puis passer le ou les fichiers `…_controle.sql` :
+   une ligne par contrôle de chaque version, avec la valeur attendue de son `LISEZMOI.md`. État
+   « ÉCART » : à corriger avant le code. « écart, à revoir » : un contrôle d'une version antérieure,
+   qu'une version suivante a pu changer (exemple : le nombre de règles d'accès d'une table) ; le
+   comparer au `LISEZMOI.md` des versions suivantes. « à lire » : l'attendu est un texte. `--plan`
+   montre les lots sans rien écrire ; `--taille` change la taille d'un lot. Exemple, de 1.1.0 à
+   1.25.1 : 12 lots et 2 contrôles, au lieu de plus de 200 blocs passés un à un.
+   Tous les blocs sont rejouables : un lot passé deux fois ne casse rien. La base passe avant le
+   code, pour que le code fusionné trouve ses tables. Le passage bloc par bloc reste possible.
+
 3. **Code ensuite.** Fusionner `main` du socle dans une branche de l'installation, ouvrir une PR,
    vérifier qu'aucun fichier propre à l'installation n'a bougé, fusionner. Jamais de rebase ni de
    force-push : le projet est relié à Lovable.
-4. **Contrôler.** Rejouer le bloc de contrôle, ouvrir l'aperçu Lovable, vérifier `/admin/demarrage`.
+4. **Contrôler.** Rejouer le ou les fichiers de contrôle, ouvrir l'aperçu Lovable, vérifier `/admin/demarrage`.
 
 ## Exemple : le premier clone, de 0.0.0 à la version courante
 
