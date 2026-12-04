@@ -11,7 +11,7 @@ est le registre de tête du Studio PMM : il fait foi sur tout le reste (décisio
 du projet et de la direction, garde-fous compris. Rien d'autre en entrée : ni les principes de la
 base SCM, ni le vault.
 
-**Pendant** : une décision de Manu s'écrit dans `public.decisions` de TDR dans le tour où elle est
+**Pendant** : une décision du propriétaire s'écrit dans `public.decisions` de TDR dans le tour où elle est
 donnée. Avant d'écrire dans ce dépôt, récupérer le distant : un dépôt en retard écrase le travail
 des autres sessions.
 
