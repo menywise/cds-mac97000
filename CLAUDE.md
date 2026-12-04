@@ -1,24 +1,31 @@
 @AGENTS.md
 
-## Démarrage de session — règle souveraine du 29/11/2026
+## Entrée et sortie de session : TDR fait foi
 
-**Avant toute action**, lire les registres et les garde-fous dans la base SCM (projet Supabase `twqqpzqqfahkyokgmcae`) :
+TDR (Tête de réseau, ex-AdPMM : base du projet Lovable `35f4f437-7b8b-45ef-946a-5ca0be89b160`)
+est le registre de tête du Studio PMM : il fait foi sur tout le reste (décision
+`D-TDR-2026-12-04-TDR-TETE`).
 
-```sql
-SELECT categorie, titre, description FROM principes
-WHERE projet_code = 'SCM'
-  AND categorie IN ('registre','garde_fou')
-  AND statut = 'actif'
-ORDER BY categorie, ref;
-```
+**Entrée** : une seule lecture, le point du projet, dans TDR par le connecteur Lovable
+(`query_database`) : `SELECT public.point_projet('CDS');`. Le point porte les décisions en vigueur
+du projet et de la direction, garde-fous compris. Rien d'autre en entrée : ni les principes de la
+base SCM, ni le vault.
 
-Seize lignes, environ 3 400 caractères. Elles disent où vit chaque donnée : portefeuille, avancement, décisions et vocabulaire en base ; cahiers des charges, contextes, feuilles de route et idées au vault ; code et doctrine dans ce dépôt ; données métier dans la base de l'application. **Ne rien sonder d'autre en entrée.**
+**Pendant** : une décision de Manu s'écrit dans `public.decisions` de TDR dans le tour où elle est
+donnée. Avant d'écrire dans ce dépôt, récupérer le distant : un dépôt en retard écrase le travail
+des autres sessions.
 
-**En fin de session**, déclarer en base ce qui a été fait, ce qui reste et où ça a été écrit. **Ne jamais effacer ce qu'une autre session a écrit** : ajouter une entrée datée.
+**Sortie** : une ligne dans `public.journal` de TDR (ce qui a été fait, ce qui reste, où c'est
+écrit), puis `public.declarer_action(...)` ou `public.clore_action(...)`. Jamais effacer ce qu'une
+autre session a écrit : ajouter une entrée datée.
 
-**Avant d'écrire dans ce dépôt**, vérifier qu'il est à jour avec le distant. Un dépôt local en retard fait écraser le travail des sessions distantes.
+Restent ailleurs, sans faire foi au-dessus de TDR : le code et la doctrine du socle dans ce dépôt ;
+les données métier d'une installation dans sa propre base. La base SCM et le vault sont des
+archives ; seul le glossaire de la base SCM se consulte à la demande, tant qu'il n'est pas repris
+dans TDR.
 
-Référence : décision `D-SCM-2026-11-29-ATTRIBUTION-01`, qui révoque l'ancienne hiérarchie de vérité. Celle-ci obligeait à lire plusieurs sources pour arbitrer un conflit : trop cher, et jamais fait.
+Le thème CDS est le thème par défaut du Studio PMM : toute application du Studio, TDR compris,
+recopie les jetons de ce dépôt et n'en fixe aucun à elle (`D-TDR-2026-12-04-THEME-CDS-HERITE`).
 
 ## Poste du propriétaire (stable : ne pas redemander)
 
@@ -36,6 +43,6 @@ tourne sur le poste.
   (types, style, tests, base, build). Les recettes dans un navigateur attendent le passage en
   « prête » (Ready for review), puis tournent sur `main`.
 - Recette du site public : `scripts/recette-locale.ps1` sur le poste. L'action
-  `recette-publique` ne tourne plus le lundi, seulement à la main.
+  `recette-publique` se lance seulement à la main.
 - Pousser moins souvent : regrouper les corrections, un push validé plutôt que trois.
 - Aucune nouvelle action GitHub sans l'accord du propriétaire.
