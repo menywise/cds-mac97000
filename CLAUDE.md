@@ -21,8 +21,9 @@ autre session a écrit : ajouter une entrée datée.
 
 Restent ailleurs, sans faire foi au-dessus de TDR : le code et la doctrine du socle dans ce dépôt ;
 les données métier d'une installation dans sa propre base. La base SCM et le vault sont des
-archives ; seul le glossaire de la base SCM se consulte à la demande, tant qu'il n'est pas repris
-dans TDR.
+archives : on ne les lit pas pour travailler. Le vocabulaire du Studio vit dans TDR
+(`public.vocabulaire`, cherché par `public.rechercher(q)`) ; la base SCM est gelée
+(`D-TDR-2026-12-04-GLOSSAIRE-BASCULE`).
 
 Le thème CDS est le thème par défaut du Studio PMM : toute application du Studio, TDR compris,
 recopie les jetons de ce dépôt et n'en fixe aucun à elle (`D-TDR-2026-12-04-THEME-CDS-HERITE`).
