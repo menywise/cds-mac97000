@@ -11,12 +11,20 @@ est le registre de tête du Studio PMM : il fait foi sur tout le reste (décisio
 du projet et de la direction, garde-fous compris. Rien d'autre en entrée : ni les principes de la
 base SCM, ni le vault.
 
+**Ouvrir sa session avant d'écrire** (`D-TDR-2026-12-05-METHODE-UNIQUE-4-CHANTIERS`) : le point
+s'ouvre sur « Sessions en cours ». Un objet qu'une session en cours touche ne se touche pas. Avant la
+première écriture : `SELECT * FROM public.ouvrir_session('CDS', 'titre', ARRAY['fichier:<chemin>',
+'migration:<version>'], 'claude-code', '<lien de la session>');`. Un refus nomme la session qui tient
+l'objet : s'arrêter et le dire au propriétaire. Bail de 3 heures, `public.prolonger_session(id)` au
+besoin. Méthode complète : document « Méthode de travail du Studio PMM » de TDR (niveau direction).
+
 **Pendant** : une décision du propriétaire s'écrit dans `public.decisions` de TDR dans le tour où elle est
 donnée. Avant d'écrire dans ce dépôt, récupérer le distant : un dépôt en retard écrase le travail
 des autres sessions.
 
 **Sortie** : une ligne dans `public.journal` de TDR (ce qui a été fait, ce qui reste, où c'est
-écrit), puis `public.declarer_action(...)` ou `public.clore_action(...)`. Jamais effacer ce qu'une
+écrit), `public.clore_session('<id>', 'cloture', 'où on en est')`, `public.prevoir_session(...)`
+pour la suivante au besoin, puis `public.declarer_action(...)` ou `public.clore_action(...)`. Jamais effacer ce qu'une
 autre session a écrit : ajouter une entrée datée.
 
 Restent ailleurs, sans faire foi au-dessus de TDR : le code et la doctrine du socle dans ce dépôt ;
