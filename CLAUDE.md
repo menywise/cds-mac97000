@@ -47,3 +47,21 @@ tourne sur le poste.
   `recette-publique` se lance seulement à la main.
 - Pousser moins souvent : regrouper les corrections, un push validé plutôt que trois.
 - Aucune nouvelle action GitHub sans l'accord du propriétaire.
+
+## Chaîne de repli : la décrire avec le vocabulaire du Studio
+
+Décision `D-TDR-2026-12-05-VOCABULAIRE-CHAINE-REPLI`. Une méthode, un script ou un écran qui essaie
+une source, un moyen ou une étape, puis passe à un autre en cas d'échec, porte en commentaire ou
+dans sa documentation une section « Chaîne de repli ». Elle nomme, avec les termes de la famille
+`GLO_REPLI` de TDR (`public.rechercher('repli')`) :
+
+1. l'ordre de priorité, et la source qui fait foi ;
+2. le déclencheur de chaque repli ou escalade : un symptôme observable, pas une intention ;
+3. la garde de chaque niveau : la condition sans laquelle on ne l'essaie pas ;
+4. le critère d'arrêt, sortie anticipée comprise ;
+5. absence ou indisponibilité : « la source a répondu rien » ouvre le repli ; « la source n'a pas
+   répondu » ne l'ouvre pas, et se dit ;
+6. le marquage de provenance de ce qui vient d'une source secondaire ;
+7. la clause de caducité, s'il y en a une.
+
+Un repli qui ne nomme pas ces éléments se corrige avant la fusion.
