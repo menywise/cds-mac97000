@@ -15,7 +15,7 @@ base SCM, ni le vault.
 s'ouvre sur « Sessions en cours ». Un objet qu'une session en cours touche ne se touche pas. Avant la
 première écriture : `SELECT * FROM public.ouvrir_session('CDS', 'titre', ARRAY['fichier:<chemin>',
 'migration:<version>'], 'claude-code', '<lien de la session>');`. Un refus nomme la session qui tient
-l'objet : s'arrêter et le dire au propriétaire. Bail de 3 heures, `public.prolonger_session(id)` au
+l'objet : s'arrêter et le dire au propriétaire. Bail d'une heure (TDR v0.10.4, D-TDR-2026-12-05-VERROUS-SESSIONS-COURTS), `public.prolonger_session(id)` au
 besoin. Méthode complète : document « Méthode de travail du Studio PMM » de TDR (niveau direction).
 
 **Pendant** : une décision du propriétaire s'écrit dans `public.decisions` de TDR dans le tour où elle est
