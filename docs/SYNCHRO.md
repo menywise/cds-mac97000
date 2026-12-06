@@ -23,7 +23,8 @@ s'applique donc pas au premier clone : le portage se fait fonction par fonction,
 
 1. **Copie exacte.** Le fichier est identique, octet pour octet (fins de ligne ignorées). Il ne se
    modifie que dans le socle, puis revient par `node scripts/verifier-socle.mjs --copier`. Le hook
-   `pre-commit` de l'installation refuse une copie modifiée. C'est le niveau le moins cher : on le
+   `pre-commit` de l'installation refuse une copie modifiée. La liste des fichiers copiables vit dans
+   `socle-copies.json`, à la racine du socle : une installation la lit, elle ne la recopie pas. C'est le niveau le moins cher : on le
    vise dès que le code peut être partagé tel quel.
 2. **Fonction portée.** Même besoin, code adapté de chaque côté (noms de tables, droits, écrans).
    Le registre dit qui fait référence et l'état de l'écart. Le portage se fait à la main, par une

@@ -1,0 +1,25 @@
+{
+  "$description": "Fichiers du socle qu'une installation reprend à l'identique (copie exacte). Liste unique, tenue ici : une installation la lit au lieu de la recopier (docs/SYNCHRO.md, « Copie exacte »). Un fichier ne s'ajoute que s'il reste générique : aucun nom de projet, aucun chemin propre à une installation. La version du socle vit dans src/config/socle.ts, pas ici.",
+  "copies": {
+    "tokens/cds.tokens.json": "Jetons de la charte (format W3C)",
+    "scripts/jetons.mjs": "Fabrique le bloc :root et les couleurs Tailwind de src/styles.css",
+    "scripts/cliquet-charte.mjs": "Cliquet de la charte : gris, opacité, listes, couleurs",
+    "eslint-rules/charte.js": "Règles ESLint de la charte",
+    "scripts/verifier-couleurs.mjs": "Refuse dark: et les couleurs de la palette en dur",
+    "src/lib/couleurs.ts": "Couleurs de données lisibles (couleurLisible)",
+    "src/components/ui/table.tsx": "Tableau : intitulés en texte principal",
+    "src/lib/editorial-regles.ts": "Règles d'écran du circuit éditorial",
+    "src/lib/maillage.ts": "Règles d'écran du maillage",
+    "src/lib/corps.ts": "Rendu du texte d'un article",
+    "src/lib/article-donnees.ts": "Données structurées d'un article",
+    "src/lib/bibliographie.ts": "Bibliographie d'un article",
+    "src/lib/pilotage.ts": "Santé des contenus du poste éditorial",
+    "src/lib/sources-verif.ts": "Vérification des liens de sources",
+    "src/lib/registre.ts": "Registre de l'application : listes, tri, contrôle des scripts",
+    "src/lib/agents.ts": "Co-intervenant IA : règles pures des clés",
+    "src/lib/agents.server.ts": "Co-intervenant IA : authentifier, autoriser, journaliser",
+    "src/lib/tables.ts": "Tables sans code : conversions, CSV, import",
+    "src/lib/captures.ts": "Capture d'écran d'un signalement : clé et bornes",
+    "src/lib/captures-navigateur.ts": "Capture d'écran d'un signalement : réécriture de l'image"
+  }
+}
