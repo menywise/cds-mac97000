@@ -11,9 +11,14 @@ Installations suivies :
 | Le premier clone (C1)          | Dépôt propre à l'installation (noté dans son `socle.json`)            | Clone de conception, **sans historique git commun** (né avant le socle)                                                                                                                                                                 | Commit du socle noté dans `socle.json`       |
 | La deuxième installation (C2)  | Dépôt propre à l'installation (noté dans son `docs/greffe/CLAUDE.md`) | Remix du socle, rattaché par fusion `ours` (`docs/CLONER.md` §1), prise de greffe remplie                                                                                                                                               | Version notée dans son `src/config/socle.ts` |
 | La troisième installation (C3) | Dépôt propre à l'installation (noté dans son `socle.json`)            | Née hors Remix le 29/11/2026, **sans historique commun** : lien « copie » (`socle.json`, liste lue dans `socle-copies.json`) ; noyau du socle en base (droits `user_roles` et `has_role`, réglages, version, registre), modules éteints | Commit du socle noté dans `socle.json`       |
+| La quatrième installation (C4) | Dépôt propre à l'installation (correspondance au registre de tête)    | Remix du socle, prise de greffe remplie ; code en 1.7.0, aucune modification depuis le 15/10/2026 (radar du 06/12/2026)                                                                                                                 | Version notée en base (réglage « socle »)    |
+| La cinquième installation (C5) | Dépôt propre à l'installation (correspondance au registre de tête)    | Remix du socle, prise de greffe remplie ; code en 1.15.7 (radar du 06/12/2026)                                                                                                                                                          | Version notée en base (réglage « socle »)    |
+| La sixième installation (C6)   | Dépôt propre à l'installation (correspondance au registre de tête)    | Remix du socle, prise de greffe vide ; code en 1.25.1 (radar du 06/12/2026)                                                                                                                                                             | Version notée dans son `src/config/socle.ts` |
 
 Le socle reste neutre (`tests/unit/socle-neutre.test.ts`) : une installation y porte un code
-(C1, C2…). La correspondance entre ce code et le dépôt réel vit dans l'installation, jamais ici.
+(C1, C2…). La correspondance entre ce code et le dépôt réel vit dans l'installation ou dans le
+registre de tête du réseau, jamais ici. C4 à C6 sont déclarées le 06/12/2026, sur décision du
+propriétaire, après leur repérage par le radar.
 
 Mesure du 03/11/2026 : 97 chemins de fichiers communs, dont 25 identiques. Pas de dossier
 `src/greffe/` dans le premier clone. La fusion de `main` du socle (`docs/MISE_A_NIVEAU.md`) ne
