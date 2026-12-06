@@ -192,6 +192,10 @@ installation.
    1.25.1 : 12 lots et 2 contrôles, au lieu de plus de 200 blocs passés un à un.
    Tous les blocs sont rejouables : un lot passé deux fois ne casse rien. La base passe avant le
    code, pour que le code fusionné trouve ses tables. Le passage bloc par bloc reste possible.
+   Un lot qui ne passe pas par l'éditeur SQL (connecteur, recopie) se prouve fidèle par empreinte : le
+   `md5` du corps de chaque fonction des lots (texte entre les `$$`) égale `md5(prosrc)` de `pg_proc`,
+   et le `md5` des lignes d'une table de données de départ égale celui que donnent les mêmes lots
+   passés sur une base vide du poste. Une empreinte différente : repasser le lot.
 
 3. **Code ensuite.** Fusionner `main` du socle dans une branche de l'installation, ouvrir une PR,
    vérifier qu'aucun fichier propre à l'installation n'a bougé, fusionner. Jamais de rebase ni de

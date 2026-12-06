@@ -17,6 +17,8 @@
 //         --mettre-a-jour      abaisse les plafonds aux comptes actuels, ajoute les nouveaux
 //                              fichiers, retire les fichiers supprimés ; ne relève jamais
 //         --relever <fichier>  relève un plafond, à justifier dans la demande de fusion
+//         --initialiser        pose les plafonds aux comptes du jour : premier passage dans un
+//                              code qui existe déjà (installation par copie, docs/REMONTEES.md)
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
