@@ -29,15 +29,8 @@ sinon les deux versions divergent sans que personne le voie.
 
 ## Fichiers copiés tels quels par une installation
 
-Une installation qui n'est pas née d'un Remix du socle peut reprendre ses outils de charte à
-l'identique :
-
-- `tokens/cds.tokens.json` ;
-- `scripts/jetons.mjs` ;
-- `scripts/cliquet-charte.mjs` ;
-- `eslint-rules/charte.js` ;
-- `scripts/verifier-couleurs.mjs` (lit les motifs de `eslint-rules/charte.js`) ;
-- `src/lib/couleurs.ts` (couleurs de données lisibles).
+Une installation qui n'est pas née d'un Remix du socle reprend à l'identique les fichiers listés dans
+`socle-copies.json`, à la racine du socle (outils de charte compris). La liste vit là, et seulement là.
 
 Ces fichiers restent génériques : aucun nom de projet, aucun chemin propre à une installation. Les
 couleurs d'une installation vont dans `tokens/<projet>.tokens.json`, jamais dans ces fichiers. Un
@@ -78,3 +71,4 @@ copie modifiée chez elle. Sans ce contrôle, la règle reste une consigne écri
 | 27/11/2026 | Tests du socle tombés dans un clone : `captures`, `radar-socle`, `socle-version` | Lecture des blocs sans migration ; historique sauté dans un clone         |
 | 27/11/2026 | Anciennes adresses d'un site remplacé (rubriques, fichiers) en page introuvable  | Socle 1.23.0 : redirection de toute adresse, `redirection_pour()`         |
 | 28/11/2026 | Redirections lisibles en masse par un visiteur, module blog allumé (relecture)   | Socle 1.23.1 : lecture directe fermée, `redirection_pour()` seule         |
+| 06/12/2026 | Liste des copies exactes tenue dans chaque installation, jamais dans le socle    | `socle-copies.json` : liste unique publiée par le socle                   |
